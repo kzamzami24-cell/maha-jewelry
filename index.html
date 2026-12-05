@@ -14,8 +14,70 @@
 <meta property="og:image" content="icon-512.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>مجوهرات مها</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@500;600;700&display=swap">
 <style id="app-css">
+html.adm-open,html.adm-open body{overflow:hidden}
+.adm2{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);overflow:auto;direction:rtl;text-align:right;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font-family:var(--f-body)}
+.adm2 *{box-sizing:border-box}
+.a2-in{max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.a2-top{position:sticky;top:0;z-index:2;background:var(--plum-deep);color:var(--on-plum)}
+.a2-top .a2-in{display:flex;align-items:center;gap:8px;padding-block:10px}
+.a2-top b{font-family:var(--f-display);font-size:18px;font-weight:600}
+.a2-sp{flex:1}
+.a2-ghost{background:transparent;color:var(--on-plum);border:1px solid color-mix(in srgb,var(--on-plum) 40%,transparent);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.a2-body{padding-block:20px 60px;display:flex;flex-direction:column;gap:14px}
+.a2-body h2{font-family:var(--f-display);font-size:24px;margin:0;font-weight:600}
+.a2-note{margin:0;color:var(--muted);font-size:14px}
+.a2-err{margin:0;color:var(--danger);font-weight:600;font-size:14px}
+.a2-login{max-width:420px;align-items:stretch;text-align:center}
+.a2-login h2,.a2-login .a2-note{text-align:center}
+.a2-logo{width:84px;height:84px;border-radius:50%;align-self:center}
+.a2-f{display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:0;text-align:right}
+.a2-f > span{color:var(--muted);font-size:13px}
+.adm2 input[type=text],.adm2 input:not([type]),.adm2 input[type=number],.adm2 input[type=password],.adm2 input[type=search],.adm2 select,.adm2 textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+.a2-login input[type=password]{text-align:center;letter-spacing:.4em;font-size:22px;direction:ltr}
+.a2-pri{background:var(--plum);color:var(--on-plum);border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.a2-pri:disabled{opacity:.6}
+.a2-big{padding:16px;font-size:17px}
+.a2-sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.a2-ghost2{background:var(--surface);color:var(--ink);border:1px solid var(--line);font:inherit;cursor:pointer}
+.a2-add{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--plum);color:var(--on-plum);border:0;border-radius:16px;padding:18px;font:inherit;font-size:18px;font-weight:600;cursor:pointer}
+.a2-add span{font-size:26px;line-height:1}
+.a2-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){.a2-tools{grid-template-columns:1fr}}
+.a2-list{display:flex;flex-direction:column;gap:10px}
+.a2-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.a2-th{width:84px;height:104px;flex:none;border-radius:10px;overflow:hidden;background:var(--tile)}
+.a2-th img{width:100%;height:100%;object-fit:cover;display:block}
+.a2-mid{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.a2-code{font-size:12px;color:var(--muted)}
+.a2-mid b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.a2-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a2-quick label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);min-width:0}
+.a2-quick input,.a2-quick select{padding:8px 10px!important;font-size:16px!important;border-radius:10px!important}
+.a2-acts{display:flex;gap:8px;flex-wrap:wrap}
+.a2-foot{display:flex;justify-content:center;margin-top:10px}
+.a2-photo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:220px;border:2px dashed color-mix(in srgb,var(--plum) 40%,var(--line));border-radius:18px;background:var(--surface);cursor:pointer;overflow:hidden;text-align:center;padding:16px}
+.a2-photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.a2-photo .a2-cam{font-size:40px}
+.a2-photo span{color:var(--muted);font-size:13px}
+.a2-photo.has{padding:0;border-style:solid}
+.a2-photo.has img{width:100%;max-height:420px;object-fit:contain;background:var(--tile);display:block}
+.a2-photo.has span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(20,10,15,.7);color:#fff;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.a2-photo.busy{opacity:.6}
+.a2-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.a2-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.a2-seg label{position:relative}
+.a2-seg input{position:absolute;opacity:0}
+.a2-seg span{display:block;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 4px;font-size:15px;cursor:pointer;color:var(--ink)}
+.a2-seg input:checked + span{background:var(--plum);color:var(--on-plum);border-color:var(--plum)}
+.a2-seg input:focus-visible + span{outline:2px solid var(--rose);outline-offset:2px}
+.a2-chk{display:flex;align-items:center;gap:10px;font-size:15px}
+.a2-chk input{width:20px;height:20px}
+.a2-del{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px;font:inherit;cursor:pointer}
+.a2-del.armed{background:var(--danger);color:#fff}
+.foot-admin{color:var(--muted);text-decoration:none;font-size:12px;opacity:.75}
+
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
   --bg:#F7F0F2; --surface:#FFFFFF; --ink:#2B1621; --muted:#7B6170; --line:#E8DAE0;
@@ -25,6 +87,7 @@
   --f-display:"El Messiri","Noto Naskh Arabic",serif;
   --f-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-latin:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-num:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -45,8 +108,8 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.latin{font-family:var(--f-latin);letter-spacing:.02em}
-.num{font-family:var(--f-latin);font-variant-numeric:tabular-nums;font-weight:600}
+.latin{font-family:var(--f-num);letter-spacing:.03em;font-variant-numeric:lining-nums}
+.num{font-family:var(--f-num);font-variant-numeric:lining-nums tabular-nums;font-weight:600;letter-spacing:0}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--plum-deep)}
@@ -147,7 +210,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .soc{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;background:var(--bg)}
 .soc svg{width:18px;height:18px;color:var(--rose)}
 .phone{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
-.phone b{direction:ltr;unicode-bidi:isolate;color:var(--ink);font-family:var(--f-latin);font-size:18px}
+.phone b{direction:ltr;unicode-bidi:isolate;color:var(--ink);font-family:var(--f-num);font-size:17px;font-weight:600}
 .mini{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer}
 @media (max-width:760px){.visit .wrap{grid-template-columns:1fr}}
 .foot{padding-block:26px 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -198,7 +261,7 @@ table.tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
 .tbl tr:last-child td{border-bottom:0}
 .tbl input[type=text],.tbl input[type=number],.tbl select,.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px;min-width:0}
 .tbl .pr{width:120px}
-.tbl .pr input{font-family:var(--f-latin);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--price);direction:ltr;text-align:left}
+.tbl .pr input{font-family:var(--f-num);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--price);direction:ltr;text-align:left}
 .thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--tile);border:0;padding:0;cursor:pointer;position:relative;display:block}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px;background:rgba(0,0,0,.45);opacity:0;transition:.2s}
@@ -228,7 +291,7 @@ table.tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
 </head>
 <body>
 <div id="app"></div>
-<script type="application/json" id="catalog">{"updated": "2026-12-02T17:44:56.037Z", "settings": {"name": "مجوهرات مها", "tagline": "بدائل الألماس", "logo": "logo.png", "heroTitle": "لمعة الألماس، وسعر كل قطعة", "heroAccent": "أمام عينك", "heroText": "تصفّحي حلقان وأطقم وعقود مختارة، وشوفي سعر كل قطعة مباشرة. أعجبتك قطعة؟ اطلبيها برسالة واتساب واحدة.", "whatsapp": "966569444586", "phoneDisplay": "0569444586", "mapUrl": "https://maps.app.goo.gl/jciECue8cg7ZTckv6", "instagram": "https://www.instagram.com/jewelrybymrsmaha", "tiktok": "https://www.tiktok.com/@bymahalovejewelry", "facebook": "https://www.facebook.com/share/1aMdNqJXvi/", "linktree": "https://linktr.ee/Maha1965", "currency": "ر.س", "demo": false, "heroPieces": ["M-E15", "M-N02", "M-E02"], "whatsapp2": "966502859433", "siteUrl": "https://kzamzami24-cell.github.io/maha-jewelry/", "sheetCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTf4IP66LPTqni-EppKLinDAqtCyzYeWfvm1NAQ7u8B53AMVpk9bgGdDY2CBs6VHaooZj9ynViRy3oZ/pub?output=csv"}, "categories": [{"id": "watches", "name": "الساعات"}, {"id": "sets", "name": "أطقم المجوهرات"}, {"id": "chains", "name": "سلاسل"}, {"id": "apm", "name": "APM"}, {"id": "offers", "name": "العروض"}, {"id": "rings", "name": "خواتم"}, {"id": "earrings", "name": "حلقان"}, {"id": "tennis", "name": "سلاسل وأساور تنس فضة"}], "pieces": [{"id": "M-S01", "code": "M-S01", "name": "طقم اللؤلؤ الفاخر", "cat": "sets", "price": 100, "oldPrice": 1650, "status": "ok", "isNew": false, "img": "images/sets-00.webp", "stone": "زركون أبيض ولؤلؤ", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-00"}, {"id": "M-S02", "code": "M-S02", "name": "طقم الموجة الماسي", "cat": "sets", "price": 1650, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/sets-03.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-03"}, {"id": "M-S03", "code": "M-S03", "name": "طقم القطرة الصفراء", "cat": "sets", "price": 1280, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/sets-04.webp", "stone": "زركون أبيض وأصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-04"}, {"id": "M-N01", "code": "M-N01", "name": "عقد الزمرد الناعم", "cat": "chains", "price": 380, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/sets-01.webp", "stone": "زركون أبيض وأخضر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-01"}, {"id": "M-N02", "code": "M-N02", "name": "عقد النجمة الياقوتي", "cat": "chains", "price": 520, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/sets-02.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-02"}, {"id": "M-E01", "code": "M-E01", "name": "حلق أوراق الكريستال باللؤلؤ", "cat": "earrings", "price": 320, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-00.webp", "stone": "زركون أبيض ولؤلؤ", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-00"}, {"id": "M-E02", "code": "M-E02", "name": "حلق الشلال بالياقوت الأحمر", "cat": "earrings", "price": 450, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-01.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-01"}, {"id": "M-E03", "code": "M-E03", "name": "حلق القطرة الكلاسيكي", "cat": "earrings", "price": 240, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-02.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-02"}, {"id": "M-E04", "code": "M-E04", "name": "حلق القطرة الياقوتي", "cat": "earrings", "price": 260, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-03.webp", "stone": "زركون أحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-03"}, {"id": "M-E05", "code": "M-E05", "name": "حلق القطرة الزمردي", "cat": "earrings", "price": 260, "oldPrice": "", "status": "sold", "isNew": false, "img": "images/earrings-04.webp", "stone": "زركون أخضر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-04"}, {"id": "M-E06", "code": "M-E06", "name": "حلق القطرة الأصفر الناعم", "cat": "earrings", "price": 260, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-05.webp", "stone": "زركون أصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-05"}, {"id": "M-E07", "code": "M-E07", "name": "حلق القطرة البنفسجي", "cat": "earrings", "price": 260, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-06.webp", "stone": "زركون بنفسجي", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-06"}, {"id": "M-E08", "code": "M-E08", "name": "حلق القطرة الكناري", "cat": "earrings", "price": 280, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-07.webp", "stone": "زركون أصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-07"}, {"id": "M-E09", "code": "M-E09", "name": "حلق النجمة والياقوت", "cat": "earrings", "price": 480, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/earrings-08.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-08"}, {"id": "M-E10", "code": "M-E10", "name": "حلق الزهرة المتدلي", "cat": "earrings", "price": 390, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-09.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-09"}, {"id": "M-E11", "code": "M-E11", "name": "حلق الخوخي المتدلي", "cat": "earrings", "price": 420, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-10.webp", "stone": "زركون خوخي", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-10"}, {"id": "M-E12", "code": "M-E12", "name": "حلق الأحجار الوردية", "cat": "earrings", "price": 230, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-11.webp", "stone": "زركون وردي", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-11"}, {"id": "M-E13", "code": "M-E13", "name": "حلق الشلال الأحمر الطويل", "cat": "earrings", "price": 490, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-12.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-12"}, {"id": "M-E14", "code": "M-E14", "name": "حلق الشلال بالأحجار الصفراء", "cat": "earrings", "price": 520, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-13.webp", "stone": "زركون أبيض وأصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-13"}, {"id": "M-E15", "code": "M-E15", "name": "حلق اللؤلؤ الملكي", "cat": "earrings", "price": 460, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/earrings-14.webp", "stone": "زركون أبيض ولؤلؤ", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-14"}, {"id": "M-E16", "code": "M-E16", "name": "حلق الفراشات الطويل", "cat": "earrings", "price": 410, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-15.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-15"}, {"id": "M-E17", "code": "M-E17", "name": "حلق الزمرد الطويل", "cat": "earrings", "price": 440, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-16.webp", "stone": "زركون أبيض وأخضر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-16"}, {"id": "M-E18", "code": "M-E18", "name": "حلق الأحجار المتدرجة", "cat": "earrings", "price": 470, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-17.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-17"}, {"id": "M-R01", "code": "M-R01", "name": "خاتم APM بالأحجار الوردية", "cat": "apm", "price": 290, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/rings-00.webp", "stone": "زركون وردي", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-00"}, {"id": "M-A02", "code": "M-A02", "name": "حلق APM الدائري الذهبي", "cat": "apm", "price": 320, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/rings-03.webp", "stone": "", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-03"}, {"id": "M-A03", "code": "M-A03", "name": "حلق APM الهلال والنجمة", "cat": "apm", "price": 360, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/rings-04.webp", "stone": "زركون", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-04"}, {"id": "M-A04", "code": "M-A04", "name": "خاتم APM المتشابك", "cat": "apm", "price": 380, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/rings-05.webp", "stone": "زركون", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-05"}]}</script>
+<script type="application/json" id="catalog">{"updated": "2026-12-02T17:44:56.037Z", "settings": {"name": "مجوهرات مها", "tagline": "بدائل الألماس", "logo": "logo.png", "heroTitle": "لمعة الألماس، وسعر كل قطعة", "heroAccent": "أمام عينك", "heroText": "تصفّحي حلقان وأطقم وعقود مختارة، وشوفي سعر كل قطعة مباشرة. أعجبتك قطعة؟ اطلبيها برسالة واتساب واحدة.", "whatsapp": "966569444586", "phoneDisplay": "0569444586", "mapUrl": "https://maps.app.goo.gl/jciECue8cg7ZTckv6", "instagram": "https://www.instagram.com/jewelrybymrsmaha", "tiktok": "https://www.tiktok.com/@bymahalovejewelry", "facebook": "https://www.facebook.com/share/1aMdNqJXvi/", "linktree": "https://linktr.ee/Maha1965", "currency": "ر.س", "demo": false, "heroPieces": ["M-E15", "M-N02", "M-E02"], "whatsapp2": "966502859433", "siteUrl": "https://kzamzami24-cell.github.io/maha-jewelry/", "sheetCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTf4IP66LPTqni-EppKLinDAqtCyzYeWfvm1NAQ7u8B53AMVpk9bgGdDY2CBs6VHaooZj9ynViRy3oZ/pub?output=csv", "apiUrl": ""}, "categories": [{"id": "watches", "name": "الساعات"}, {"id": "sets", "name": "أطقم المجوهرات"}, {"id": "chains", "name": "سلاسل"}, {"id": "apm", "name": "APM"}, {"id": "offers", "name": "العروض"}, {"id": "rings", "name": "خواتم"}, {"id": "earrings", "name": "حلقان"}, {"id": "tennis", "name": "سلاسل وأساور تنس فضة"}], "pieces": [{"id": "M-S01", "code": "M-S01", "name": "طقم اللؤلؤ الفاخر", "cat": "sets", "price": 100, "oldPrice": 1650, "status": "ok", "isNew": false, "img": "images/sets-00.webp", "stone": "زركون أبيض ولؤلؤ", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-00"}, {"id": "M-S02", "code": "M-S02", "name": "طقم الموجة الماسي", "cat": "sets", "price": 1650, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/sets-03.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-03"}, {"id": "M-S03", "code": "M-S03", "name": "طقم القطرة الصفراء", "cat": "sets", "price": 1280, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/sets-04.webp", "stone": "زركون أبيض وأصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-04"}, {"id": "M-N01", "code": "M-N01", "name": "عقد الزمرد الناعم", "cat": "chains", "price": 380, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/sets-01.webp", "stone": "زركون أبيض وأخضر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-01"}, {"id": "M-N02", "code": "M-N02", "name": "عقد النجمة الياقوتي", "cat": "chains", "price": 520, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/sets-02.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "sets-02"}, {"id": "M-E01", "code": "M-E01", "name": "حلق أوراق الكريستال باللؤلؤ", "cat": "earrings", "price": 320, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-00.webp", "stone": "زركون أبيض ولؤلؤ", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-00"}, {"id": "M-E02", "code": "M-E02", "name": "حلق الشلال بالياقوت الأحمر", "cat": "earrings", "price": 450, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-01.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-01"}, {"id": "M-E03", "code": "M-E03", "name": "حلق القطرة الكلاسيكي", "cat": "earrings", "price": 240, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-02.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-02"}, {"id": "M-E04", "code": "M-E04", "name": "حلق القطرة الياقوتي", "cat": "earrings", "price": 260, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-03.webp", "stone": "زركون أحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-03"}, {"id": "M-E05", "code": "M-E05", "name": "حلق القطرة الزمردي", "cat": "earrings", "price": 260, "oldPrice": "", "status": "sold", "isNew": false, "img": "images/earrings-04.webp", "stone": "زركون أخضر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-04"}, {"id": "M-E06", "code": "M-E06", "name": "حلق القطرة الأصفر الناعم", "cat": "earrings", "price": 260, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-05.webp", "stone": "زركون أصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-05"}, {"id": "M-E07", "code": "M-E07", "name": "حلق القطرة البنفسجي", "cat": "earrings", "price": 260, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-06.webp", "stone": "زركون بنفسجي", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-06"}, {"id": "M-E08", "code": "M-E08", "name": "حلق القطرة الكناري", "cat": "earrings", "price": 280, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-07.webp", "stone": "زركون أصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-07"}, {"id": "M-E09", "code": "M-E09", "name": "حلق النجمة والياقوت", "cat": "earrings", "price": 480, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/earrings-08.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-08"}, {"id": "M-E10", "code": "M-E10", "name": "حلق الزهرة المتدلي", "cat": "earrings", "price": 390, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-09.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-09"}, {"id": "M-E11", "code": "M-E11", "name": "حلق الخوخي المتدلي", "cat": "earrings", "price": 420, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-10.webp", "stone": "زركون خوخي", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-10"}, {"id": "M-E12", "code": "M-E12", "name": "حلق الأحجار الوردية", "cat": "earrings", "price": 230, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-11.webp", "stone": "زركون وردي", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-11"}, {"id": "M-E13", "code": "M-E13", "name": "حلق الشلال الأحمر الطويل", "cat": "earrings", "price": 490, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-12.webp", "stone": "زركون أبيض وأحمر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-12"}, {"id": "M-E14", "code": "M-E14", "name": "حلق الشلال بالأحجار الصفراء", "cat": "earrings", "price": 520, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-13.webp", "stone": "زركون أبيض وأصفر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-13"}, {"id": "M-E15", "code": "M-E15", "name": "حلق اللؤلؤ الملكي", "cat": "earrings", "price": 460, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/earrings-14.webp", "stone": "زركون أبيض ولؤلؤ", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-14"}, {"id": "M-E16", "code": "M-E16", "name": "حلق الفراشات الطويل", "cat": "earrings", "price": 410, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-15.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-15"}, {"id": "M-E17", "code": "M-E17", "name": "حلق الزمرد الطويل", "cat": "earrings", "price": 440, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-16.webp", "stone": "زركون أبيض وأخضر", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-16"}, {"id": "M-E18", "code": "M-E18", "name": "حلق الأحجار المتدرجة", "cat": "earrings", "price": 470, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/earrings-17.webp", "stone": "زركون أبيض", "metal": "فضة 925 مطلية بالروديوم", "desc": "", "imgFile": "earrings-17"}, {"id": "M-R01", "code": "M-R01", "name": "خاتم APM بالأحجار الوردية", "cat": "apm", "price": 290, "oldPrice": "", "status": "ok", "isNew": false, "img": "images/rings-00.webp", "stone": "زركون وردي", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-00"}, {"id": "M-A02", "code": "M-A02", "name": "حلق APM الدائري الذهبي", "cat": "apm", "price": 320, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/rings-03.webp", "stone": "", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-03"}, {"id": "M-A03", "code": "M-A03", "name": "حلق APM الهلال والنجمة", "cat": "apm", "price": 360, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/rings-04.webp", "stone": "زركون", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-04"}, {"id": "M-A04", "code": "M-A04", "name": "خاتم APM المتشابك", "cat": "apm", "price": 380, "oldPrice": "", "status": "ok", "isNew": true, "img": "images/rings-05.webp", "stone": "زركون", "metal": "طلاء ذهبي", "desc": "", "imgFile": "rings-05"}]}</script>
 <script id="app-js">
 (function(){
 "use strict";
@@ -363,7 +426,7 @@ function renderStore(){
    (lt?'<a class="soc" target="_blank" rel="noopener" href="'+esc(lt)+'">'+IC.link+'كل الحسابات</a>':"")+'</div>'+
    waNumbers().map(function(x){var d=localNum(x);return '<div class="phone">واتساب <b>'+esc(d)+'</b><button class="mini" data-act="copy" data-text="'+esc(d)+'">نسخ الرقم</button></div>'}).join("")+
    '</div><div class="arches" aria-hidden="true" style="max-width:420px;justify-self:center">'+pics.slice().reverse().map(function(p){return '<div class="arch"><img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'"></div>'}).join("")+'</div></div></section>';
- h+='<footer class="wrap foot"><span>© '+esc(s.name||"")+' · '+esc(s.tagline||"")+'</span><span>الأسعار بـ'+esc(cur())+'</span></footer>';
+ h+='<footer class="wrap foot"><span>© '+esc(s.name||"")+' · '+esc(s.tagline||"")+'</span><span>الأسعار بـ'+esc(cur())+'</span><a class="foot-admin" href="#admin">إدارة المتجر</a></footer>';
  if(S.open)h+=modalHTML();
  if(S.canEdit&&!S.admin)h+='<button class="fab" data-act="admin">'+IC.tag+' إدارة القطع والأسعار</button>';
  if(S.admin)h+=adminHTML();
@@ -579,12 +642,114 @@ function applySheet(rows){
  if(pieces.length){data.pieces=pieces;data.updated=null}
 }
 function loadSheet(){
- var u=data.settings.sheetCsv;if(!u||!/^https:\/\/docs\.google\.com\//.test(u))return;
- fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){applySheet(parseCSV(txt));renderStore();openFromHash()}).catch(function(){});
+ var api=String(data.settings.apiUrl||"");
+ function csv(){var u=data.settings.sheetCsv;if(!u||!/^https:\/\/docs\.google\.com\//.test(u))return;
+ fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){applySheet(parseCSV(txt));renderStore();openFromHash()}).catch(function(){})}
+ if(/^https:\/\/script\.google\.com\//.test(api)){fetch(api+(api.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.rows)throw 0;applySheet(j.rows);renderStore();openFromHash()}).catch(csv)}else csv();
 }
+
+/* ---------- standalone owner admin (Google Apps Script backend) ---------- */
+var API=String(data.settings.apiUrl||"");
+var A={el:null,pin:"",view:"login",q:"",cat:"all",edit:null,busy:false,err:"",img:null,imgPreview:"",confirmDel:false,dirty:{}};
+function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+function api(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"}).then(function(r){return r.json()})}
+function apiList(){return fetch(API+(API.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()})}
+function errText(e){return({bad_pin:"الرقم السري غير صحيح.",locked:"محاولات كثيرة خاطئة. انتظري ربع ساعة وجربي مرة ثانية.",no_pin:"ما تم اختيار رقم سري بعد. افتحي رابط التفعيل اللي وصلك.",pin_format:"الرقم السري لازم يكون من 4 إلى 8 أرقام.",pin_exists:"الرقم السري مختار من قبل. ادخلي به.",bad_token:"رابط التفعيل غير صحيح.",name_required:"اكتبي اسم القطعة.",not_found:"ما لقيت القطعة، يمكن انحذفت. حدّثي الصفحة.",server:"صار خطأ في الحفظ. جربي مرة ثانية."})[e]||"تعذّر الاتصال. تأكدي من الإنترنت وجربي مرة ثانية."}
+function refreshData(){if(!API)return Promise.resolve();return apiList().then(function(j){if(j&&j.rows){applySheet(j.rows);renderStore();if(A.el)drawAdmin()}}).catch(function(){})}
+function setupToken(){var m=(location.hash||"").match(/^#admin-([a-f0-9]{8,})$/);return m?m[1]:""}
+function openAdmin(){
+ if(!A.el){A.el=document.createElement("div");A.el.className="adm2";A.el.setAttribute("role","dialog");A.el.setAttribute("aria-modal","true");A.el.setAttribute("aria-label","إدارة المتجر");document.body.appendChild(A.el);
+  A.el.addEventListener("click",admClick);A.el.addEventListener("input",admInput);A.el.addEventListener("change",admChange);A.el.addEventListener("submit",function(e){e.preventDefault();admSubmit(e.target)})}
+ document.documentElement.classList.add("adm-open");
+ if(!API){A.view="noapi"}else if(setupToken()){A.view="setup"}else{A.pin=lsGet("mj-pin");A.view=A.pin?"list":"login";if(A.pin)api({action:"check",pin:A.pin}).then(function(j){if(!j.ok){A.pin="";lsSet("mj-pin","");A.view="login";A.err=errText(j.error);drawAdmin()}}).catch(function(){})}
+ drawAdmin();
+}
+function closeAdmin(){if(A.el){A.el.remove();A.el=null}document.documentElement.classList.remove("adm-open");if(/^#admin/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
+function stHtml(v){return [["ok","متوفرة"],["order","بالطلب"],["sold","نفدت"]].map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")}
+function admTop(title,back){return '<div class="a2-top"><div class="a2-in">'+(back?'<button class="a2-ghost" data-a="back" aria-label="رجوع">→ رجوع</button>':'<b>'+esc(title)+'</b>')+'<span class="a2-sp"></span>'+(A.view==="list"?'<button class="a2-ghost" data-a="logout">خروج</button>':"")+'<button class="a2-ghost" data-a="close">عرض الموقع</button></div></div>'}
+function drawAdmin(){
+ if(!A.el)return;var h="";
+ if(A.view==="noapi"){h=admTop("إدارة المتجر")+'<div class="a2-in a2-body"><p class="a2-note">الإدارة تعمل من رابط الموقع المستقل فقط.</p></div>'}
+ else if(A.view==="login"||A.view==="setup"){var setup=A.view==="setup";
+  h=admTop("إدارة المتجر")+'<form class="a2-in a2-body a2-login" data-f="'+(setup?"setup":"login")+'"><img src="'+esc(safeImg(data.settings.logo))+'" alt="" class="a2-logo"><h2>'+(setup?"اختاري رقمك السري":"دخول الإدارة")+'</h2><p class="a2-note">'+(setup?"هذا الرقم تحتاجينه كل مرة تدخلين فيها لإضافة القطع وتعديلها. من 4 إلى 8 أرقام، ولا تعطينه لأحد.":"اكتبي رقمك السري.")+'</p>'+
+  '<label class="a2-f"><span>الرقم السري</span><input id="a2-pin" type="password" inputmode="numeric" autocomplete="'+(setup?"new-password":"current-password")+'" pattern="[0-9]*" maxlength="8" required></label>'+
+  (setup?'<label class="a2-f"><span>أعيدي كتابته للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required></label>':"")+
+  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"لحظة…":setup?"حفظ الرقم والدخول":"دخول")+'</button></form>'}
+ else if(A.view==="list"){
+  var q=A.q.trim().toLowerCase();var list=data.pieces.filter(function(p){return (A.cat==="all"||p.cat===A.cat)&&(!q||(p.name+" "+p.code).toLowerCase().indexOf(q)>=0)});
+  h=admTop("إدارة القطع")+'<div class="a2-in a2-body"><button class="a2-add" data-a="new"><span>+</span> إضافة قطعة جديدة</button>'+
+  '<div class="a2-tools"><input id="a2-q" type="search" placeholder="ابحثي بالاسم أو الرقم" value="'+esc(A.q)+'" aria-label="بحث"><select id="a2-cat" aria-label="القسم"><option value="all">كل الأقسام ('+data.pieces.length+')</option>'+data.categories.map(function(c){var n=data.pieces.filter(function(p){return p.cat===c.id}).length;return '<option value="'+esc(c.id)+'"'+(A.cat===c.id?" selected":"")+'>'+esc(c.name)+' ('+n+')</option>'}).join("")+'</select></div>'+
+  '<p class="a2-note">غيّري السعر أو الحالة واضغطي «حفظ» تحت القطعة. لتغيير الصورة أو الاسم اضغطي «تعديل».</p><div class="a2-list">'+
+  list.map(function(p){var d=A.dirty[p.code];return '<div class="a2-item" data-code="'+esc(p.code)+'"><div class="a2-th">'+(safeImg(p.img)?'<img loading="lazy" alt="" src="'+esc(safeImg(p.img))+'">':"")+'</div><div class="a2-mid"><span class="a2-code">'+esc(p.code)+' · '+esc(catName(p.cat))+(p.hidden?' · مخفية':"")+'</span><b>'+esc(p.name)+'</b>'+
+   '<div class="a2-quick"><label><span>السعر</span><input type="number" inputmode="numeric" min="0" data-q="price" value="'+(d&&"price" in d?esc(d.price):hasPrice(p)?esc(p.price):"")+'"></label><label><span>الحالة</span><select data-q="status">'+stHtml(d&&d.status||p.status||"ok")+'</select></label></div>'+
+   '<div class="a2-acts">'+(d?'<button class="a2-pri a2-sm" data-a="quick" data-code="'+esc(p.code)+'">حفظ</button>':"")+'<button class="a2-ghost2 a2-sm" data-a="edit" data-code="'+esc(p.code)+'">تعديل</button></div></div></div>'}).join("")+
+  (list.length?"":'<p class="a2-note">ما فيه قطع هنا.</p>')+'</div><div class="a2-foot"><button class="a2-ghost2 a2-sm" data-a="pinchg">تغيير الرقم السري</button></div></div>'}
+ else if(A.view==="form"){var p=A.edit||{};var isNew=!p.code;var img=A.imgPreview||safeImg(p.img);
+  h=admTop("",true)+'<form class="a2-in a2-body" data-f="piece"><h2>'+(isNew?"إضافة قطعة جديدة":"تعديل "+esc(p.code))+'</h2>'+
+  '<label class="a2-photo'+(img?" has":"")+'"><input id="a2-file" type="file" accept="image/*">'+(img?'<img alt="" src="'+esc(img)+'"><span>اضغطي لتغيير الصورة</span>':'<span class="a2-cam">📷</span><b>صوّري القطعة أو اختاري صورة</b><span>من الكاميرا أو ألبوم الصور</span>')+'</label>'+
+  '<label class="a2-f"><span>اسم القطعة *</span><input id="a2-name" required value="'+esc(p.name||"")+'" placeholder="مثال: طقم اللؤلؤ الملكي"></label>'+
+  '<label class="a2-f"><span>القسم</span><select id="a2-pcat">'+data.categories.map(function(c){return '<option value="'+esc(c.name)+'"'+(catName(p.cat)===c.name||(!p.cat&&A.cat===c.id)?" selected":"")+'>'+esc(c.name)+'</option>'}).join("")+'<option value="__new">+ قسم جديد…</option></select></label>'+
+  '<label class="a2-f" id="a2-newcat-w" hidden><span>اسم القسم الجديد</span><input id="a2-newcat"></label>'+
+  '<div class="a2-row"><label class="a2-f"><span>السعر (ر.س)</span><input id="a2-price" type="number" inputmode="numeric" min="0" value="'+(hasPrice(p)?esc(p.price):"")+'"></label><label class="a2-f"><span>السعر قبل الخصم</span><input id="a2-old" type="number" inputmode="numeric" min="0" value="'+(p.oldPrice!==""&&p.oldPrice!=null?esc(p.oldPrice):"")+'" placeholder="اختياري"></label></div>'+
+  '<div class="a2-f"><span>الحالة</span><div class="a2-seg">'+[["ok","متوفرة"],["order","بالطلب"],["sold","نفدت"]].map(function(o){return '<label><input type="radio" name="a2-st" value="'+o[0]+'"'+((p.status||"ok")===o[0]?" checked":"")+'><span>'+o[1]+'</span></label>'}).join("")+'</div></div>'+
+  '<div class="a2-row"><label class="a2-f"><span>الحجر</span><input id="a2-stone" value="'+esc(p.stone||"")+'" placeholder="مثال: زركون أبيض"></label><label class="a2-f"><span>المعدن</span><input id="a2-metal" value="'+esc(p.metal||"")+'" placeholder="مثال: فضة 925"></label></div>'+
+  '<label class="a2-f"><span>وصف (اختياري)</span><textarea id="a2-desc" rows="2">'+esc(p.desc||"")+'</textarea></label>'+
+  '<label class="a2-chk"><input id="a2-new" type="checkbox"'+(isNew||p.isNew?" checked":"")+'> علامة «جديد» على القطعة</label>'+
+  '<label class="a2-chk"><input id="a2-hide" type="checkbox"'+(p.hidden?" checked":"")+'> إخفاء القطعة عن الزبائن مؤقتًا</label>'+
+  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+
+  '<button class="a2-pri a2-big" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"جاري الحفظ…":isNew?"إضافة القطعة للموقع":"حفظ التعديلات")+'</button>'+
+  (isNew?"":'<button type="button" class="a2-del'+(A.confirmDel?" armed":"")+'" data-a="del">'+(A.confirmDel?"اضغطي مرة ثانية لحذف القطعة نهائيًا":"حذف القطعة")+'</button>')+'</form>'}
+ else if(A.view==="pin"){h=admTop("",true)+'<form class="a2-in a2-body a2-login" data-f="pin"><h2>تغيير الرقم السري</h2><label class="a2-f"><span>الرقم الجديد</span><input id="a2-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required></label><label class="a2-f"><span>أعيديه للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required></label>'+(A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>حفظ</button></form>'}
+ var sc=A.el.scrollTop;A.el.innerHTML=h;A.el.scrollTop=sc;
+ var cs=document.getElementById("a2-pcat");if(cs)toggleNewCat(cs);
+}
+function toggleNewCat(s){var w=document.getElementById("a2-newcat-w");if(w)w.hidden=s.value!=="__new"}
+function findPiece(code){return data.pieces.find(function(p){return p.code===code})}
+function admClick(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.getAttribute("data-a"),code=t.getAttribute("data-code");if(a!=="del")A.confirmDel=false;
+ switch(a){
+  case "close":closeAdmin();break;
+  case "logout":A.pin="";lsSet("mj-pin","");A.view="login";drawAdmin();break;
+  case "back":A.view="list";A.edit=null;A.img=null;A.imgPreview="";A.err="";drawAdmin();break;
+  case "new":A.edit={};A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
+  case "edit":A.edit=JSON.parse(JSON.stringify(findPiece(code)||{}));A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
+  case "pinchg":A.err="";A.view="pin";drawAdmin();break;
+  case "quick":var d=A.dirty[code];if(!d)break;t.disabled=true;t.textContent="جاري الحفظ…";
+   api({action:"update",pin:A.pin,code:code,piece:d}).then(function(j){if(!j.ok){toast(errText(j.error));drawAdmin();return}var p=findPiece(code);if(p){if("price" in d)p.price=d.price===""?"":Number(d.price);if(d.status)p.status=d.status}delete A.dirty[code];toast("تم حفظ "+code);renderStore();drawAdmin()}).catch(function(){toast(errText());drawAdmin()});break;
+  case "del":if(!A.confirmDel){A.confirmDel=true;drawAdmin();break}A.busy=true;drawAdmin();
+   api({action:"delete",pin:A.pin,code:A.edit.code}).then(function(j){A.busy=false;A.confirmDel=false;if(!j.ok){A.err=errText(j.error);drawAdmin();return}data.pieces=data.pieces.filter(function(p){return p.code!==A.edit.code});toast("تم حذف القطعة");A.view="list";A.edit=null;renderStore();drawAdmin();refreshData()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});break;
+ }}
+function admInput(e){var t=e.target;
+ if(t.id==="a2-q"){A.q=t.value;var pos=t.selectionStart;drawAdmin();var n=document.getElementById("a2-q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}return}
+ var k=t.getAttribute("data-q");if(k){var code=t.closest(".a2-item").getAttribute("data-code");A.dirty[code]=A.dirty[code]||{};A.dirty[code][k]=t.value;
+  var acts=t.closest(".a2-item").querySelector(".a2-acts");if(acts&&!acts.querySelector('[data-a="quick"]')){var b=document.createElement("button");b.className="a2-pri a2-sm";b.setAttribute("data-a","quick");b.setAttribute("data-code",code);b.textContent="حفظ";acts.insertBefore(b,acts.firstChild)}}}
+function admChange(e){var t=e.target;
+ if(t.id==="a2-cat"){A.cat=t.value;drawAdmin();return}
+ if(t.id==="a2-pcat"){toggleNewCat(t);return}
+ if(t.getAttribute("data-q")){admInput(e);return}
+ if(t.id==="a2-file"&&t.files&&t.files[0]){var lbl=t.closest(".a2-photo");lbl.classList.add("busy");
+  compress(t.files[0],1400,.85).then(function(r){A.img=r.canvas.toDataURL("image/jpeg",.84);A.imgPreview=A.img;snapshotForm();drawAdmin()}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()})}}
+function val(id){var el=document.getElementById(id);return el?el.value:""}
+function snapshotForm(){if(A.view!=="form"||!A.edit)return;var p=A.edit;p.name=val("a2-name");var c=val("a2-pcat");p.cat=c==="__new"?"":(data.categories.find(function(x){return x.name===c})||{}).id||"";p.price=val("a2-price");p.oldPrice=val("a2-old");var r=A.el.querySelector('input[name="a2-st"]:checked');p.status=r?r.value:"ok";p.stone=val("a2-stone");p.metal=val("a2-metal");p.desc=val("a2-desc");var n=document.getElementById("a2-new");p.isNew=n?n.checked:false;var hd=document.getElementById("a2-hide");p.hidden=hd?hd.checked:false}
+function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
+ if(kind==="login"||kind==="setup"||kind==="pin"){var pin=val("a2-pin").trim();if(!/^\d{4,8}$/.test(pin)){A.err=errText("pin_format");drawAdmin();return}
+  if(kind!=="login"&&pin!==val("a2-pin2").trim()){A.err="الرقمين مختلفين. اكتبيه مرة ثانية.";drawAdmin();return}
+  A.busy=true;drawAdmin();
+  var body=kind==="login"?{action:"check",pin:pin}:kind==="setup"?{action:"setup",pin:pin,token:setupToken()}:{action:"changePin",pin:A.pin,newPin:pin};
+  api(body).then(function(j){A.busy=false;if(!j.ok){A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+ if(kind==="piece"){snapshotForm();var p=A.edit;if(!p.name.trim()){A.err=errText("name_required");drawAdmin();return}
+  var catLabel=val("a2-pcat")==="__new"?val("a2-newcat").trim():val("a2-pcat");if(!catLabel){A.err="اكتبي اسم القسم الجديد.";drawAdmin();return}
+  var piece={name:p.name,cat:catLabel,price:p.price,oldPrice:p.oldPrice,status:p.status,isNew:p.isNew,stone:p.stone,metal:p.metal,desc:p.desc,hidden:p.hidden};
+  A.busy=true;drawAdmin();
+  api(p.code?{action:"update",pin:A.pin,code:p.code,piece:piece,image:A.img}:{action:"add",pin:A.pin,piece:piece,image:A.img}).then(function(j){A.busy=false;if(!j.ok){A.err=errText(j.error);drawAdmin();return}
+   toast(p.code?"تم حفظ التعديلات":"تمت إضافة القطعة "+j.code+" للموقع");A.view="list";A.edit=null;A.img=null;A.imgPreview="";drawAdmin();refreshData()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()})}}
+function adminRoute(){if(/^#admin/.test(location.hash))openAdmin()}
+window.addEventListener("hashchange",adminRoute);
+
 
 renderStore();
 loadSheet();
+adminRoute();
 openFromHash();
 
 /* ---------- capabilities ---------- */
