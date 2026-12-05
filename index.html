@@ -655,7 +655,7 @@ function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
 function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 function api(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"}).then(function(r){return r.json()})}
 function apiList(){return fetch(API+(API.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()})}
-function errText(e){return({bad_pin:"الرقم السري غير صحيح.",locked:"محاولات كثيرة خاطئة. انتظري ربع ساعة وجربي مرة ثانية.",no_pin:"ما تم اختيار رقم سري بعد. افتحي رابط التفعيل اللي وصلك.",pin_format:"الرقم السري لازم يكون من 4 إلى 8 أرقام.",pin_exists:"الرقم السري مختار من قبل. ادخلي به.",bad_token:"رابط التفعيل غير صحيح.",name_required:"اكتبي اسم القطعة.",not_found:"ما لقيت القطعة، يمكن انحذفت. حدّثي الصفحة.",server:"صار خطأ في الحفظ. جربي مرة ثانية."})[e]||"تعذّر الاتصال. تأكدي من الإنترنت وجربي مرة ثانية."}
+function errText(e){return({bad_pin:"الرقم السري غير صحيح.",locked:"محاولات كثيرة خاطئة. انتظري ربع ساعة وجربي مرة ثانية.",no_pin:"ما تم اختيار رقم سري بعد. افتحي رابط التفعيل اللي وصلك.",pin_format:"الرقم السري لازم يكون من 4 إلى 8 أرقام.",pin_exists:"الرقم السري مختار من قبل. اكتبيه هنا للدخول.",bad_token:"رابط التفعيل غير صحيح.",name_required:"اكتبي اسم القطعة.",not_found:"ما لقيت القطعة، يمكن انحذفت. حدّثي الصفحة.",server:"صار خطأ في الحفظ. جربي مرة ثانية."})[e]||"تعذّر الاتصال. تأكدي من الإنترنت وجربي مرة ثانية."}
 function refreshData(){if(!API)return Promise.resolve();return apiList().then(function(j){if(j&&j.rows){applySheet(j.rows);renderStore();if(A.el)drawAdmin()}}).catch(function(){})}
 function setupToken(){var m=(location.hash||"").match(/^#admin-([a-f0-9]{8,})$/);return m?m[1]:""}
 function openAdmin(){
@@ -673,8 +673,8 @@ function drawAdmin(){
  if(A.view==="noapi"){h=admTop("إدارة المتجر")+'<div class="a2-in a2-body"><p class="a2-note">الإدارة تعمل من رابط الموقع المستقل فقط.</p></div>'}
  else if(A.view==="login"||A.view==="setup"){var setup=A.view==="setup";
   h=admTop("إدارة المتجر")+'<form class="a2-in a2-body a2-login" data-f="'+(setup?"setup":"login")+'"><img src="'+esc(safeImg(data.settings.logo))+'" alt="" class="a2-logo"><h2>'+(setup?"اختاري رقمك السري":"دخول الإدارة")+'</h2><p class="a2-note">'+(setup?"هذا الرقم تحتاجينه كل مرة تدخلين فيها لإضافة القطع وتعديلها. من 4 إلى 8 أرقام، ولا تعطينه لأحد.":"اكتبي رقمك السري.")+'</p>'+
-  '<label class="a2-f"><span>الرقم السري</span><input id="a2-pin" type="password" inputmode="numeric" autocomplete="'+(setup?"new-password":"current-password")+'" pattern="[0-9]*" maxlength="8" required></label>'+
-  (setup?'<label class="a2-f"><span>أعيدي كتابته للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required></label>':"")+
+  '<label class="a2-f"><span>الرقم السري</span><input id="a2-pin" type="password" inputmode="numeric" autocomplete="'+(setup?"new-password":"current-password")+'" maxlength="8" required></label>'+
+  (setup?'<label class="a2-f"><span>أعيدي كتابته للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" maxlength="8" required></label>':"")+
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"لحظة…":setup?"حفظ الرقم والدخول":"دخول")+'</button></form>'}
  else if(A.view==="list"){
   var q=A.q.trim().toLowerCase();var list=data.pieces.filter(function(p){return (A.cat==="all"||p.cat===A.cat)&&(!q||(p.name+" "+p.code).toLowerCase().indexOf(q)>=0)});
@@ -700,7 +700,7 @@ function drawAdmin(){
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+
   '<button class="a2-pri a2-big" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"جاري الحفظ…":isNew?"إضافة القطعة للموقع":"حفظ التعديلات")+'</button>'+
   (isNew?"":'<button type="button" class="a2-del'+(A.confirmDel?" armed":"")+'" data-a="del">'+(A.confirmDel?"اضغطي مرة ثانية لحذف القطعة نهائيًا":"حذف القطعة")+'</button>')+'</form>'}
- else if(A.view==="pin"){h=admTop("",true)+'<form class="a2-in a2-body a2-login" data-f="pin"><h2>تغيير الرقم السري</h2><label class="a2-f"><span>الرقم الجديد</span><input id="a2-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required></label><label class="a2-f"><span>أعيديه للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" required></label>'+(A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>حفظ</button></form>'}
+ else if(A.view==="pin"){h=admTop("",true)+'<form class="a2-in a2-body a2-login" data-f="pin"><h2>تغيير الرقم السري</h2><label class="a2-f"><span>الرقم الجديد</span><input id="a2-pin" type="password" inputmode="numeric" maxlength="8" required></label><label class="a2-f"><span>أعيديه للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" maxlength="8" required></label>'+(A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>حفظ</button></form>'}
  var sc=A.el.scrollTop;A.el.innerHTML=h;A.el.scrollTop=sc;
  var cs=document.getElementById("a2-pcat");if(cs)toggleNewCat(cs);
 }
@@ -729,14 +729,15 @@ function admChange(e){var t=e.target;
  if(t.getAttribute("data-q")){admInput(e);return}
  if(t.id==="a2-file"&&t.files&&t.files[0]){var lbl=t.closest(".a2-photo");lbl.classList.add("busy");
   compress(t.files[0],1400,.85).then(function(r){A.img=r.canvas.toDataURL("image/jpeg",.84);A.imgPreview=A.img;snapshotForm();drawAdmin()}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()})}}
+function digits(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
 function val(id){var el=document.getElementById(id);return el?el.value:""}
 function snapshotForm(){if(A.view!=="form"||!A.edit)return;var p=A.edit;p.name=val("a2-name");var c=val("a2-pcat");p.cat=c==="__new"?"":(data.categories.find(function(x){return x.name===c})||{}).id||"";p.price=val("a2-price");p.oldPrice=val("a2-old");var r=A.el.querySelector('input[name="a2-st"]:checked');p.status=r?r.value:"ok";p.stone=val("a2-stone");p.metal=val("a2-metal");p.desc=val("a2-desc");var n=document.getElementById("a2-new");p.isNew=n?n.checked:false;var hd=document.getElementById("a2-hide");p.hidden=hd?hd.checked:false}
 function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
- if(kind==="login"||kind==="setup"||kind==="pin"){var pin=val("a2-pin").trim();if(!/^\d{4,8}$/.test(pin)){A.err=errText("pin_format");drawAdmin();return}
-  if(kind!=="login"&&pin!==val("a2-pin2").trim()){A.err="الرقمين مختلفين. اكتبيه مرة ثانية.";drawAdmin();return}
+ if(kind==="login"||kind==="setup"||kind==="pin"){var pin=digits(val("a2-pin").trim());if(!/^\d{4,8}$/.test(pin)){A.err=errText("pin_format");drawAdmin();return}
+  if(kind!=="login"&&pin!==digits(val("a2-pin2")).trim()){A.err="الرقمين مختلفين. اكتبيه مرة ثانية.";drawAdmin();return}
   A.busy=true;drawAdmin();
   var body=kind==="login"?{action:"check",pin:pin}:kind==="setup"?{action:"setup",pin:pin,token:setupToken()}:{action:"changePin",pin:A.pin,newPin:pin};
-  api(body).then(function(j){A.busy=false;if(!j.ok){A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+  api(body).then(function(j){A.busy=false;if(!j.ok){if(j.error==="pin_exists"){history.replaceState(null,"",location.pathname+"#admin");A.view="login"}A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
  if(kind==="piece"){snapshotForm();var p=A.edit;if(!p.name.trim()){A.err=errText("name_required");drawAdmin();return}
   var catLabel=val("a2-pcat")==="__new"?val("a2-newcat").trim():val("a2-pcat");if(!catLabel){A.err="اكتبي اسم القسم الجديد.";drawAdmin();return}
   var piece={name:p.name,cat:catLabel,price:p.price,oldPrice:p.oldPrice,status:p.status,isNew:p.isNew,stone:p.stone,metal:p.metal,desc:p.desc,hidden:p.hidden};
