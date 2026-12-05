@@ -311,7 +311,7 @@ function counts(){var c={all:0};data.pieces.forEach(function(p){if(p.hidden)retu
 function catsHTML(){
  var c=counts();
  var h='<button class="cat" data-act="cat" data-id="all" aria-pressed="'+(S.cat==="all")+'">الكل <i class="num">'+c.all+'</i></button>';
- data.categories.forEach(function(k){h+='<button class="cat" data-act="cat" data-id="'+esc(k.id)+'" aria-pressed="'+(S.cat===k.id)+'">'+esc(k.name)+' <i class="num">'+c[k.id]+'</i></button>'});
+ data.categories.forEach(function(k){h+='<button class="cat" data-act="cat" data-id="'+esc(k.id)+'" aria-pressed="'+(S.cat===k.id)+'">'+esc(k.name)+' <i class="num">'+(c[k.id]||0)+'</i></button>'});
  return h;
 }
 function renderGrid(){
