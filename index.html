@@ -311,13 +311,13 @@ function counts(){var c={all:0};data.pieces.forEach(function(p){if(p.hidden)retu
 function catsHTML(){
  var c=counts();
  var h='<button class="cat" data-act="cat" data-id="all" aria-pressed="'+(S.cat==="all")+'">الكل <i class="num">'+c.all+'</i></button>';
- data.categories.forEach(function(k){if(!c[k.id])return;h+='<button class="cat" data-act="cat" data-id="'+esc(k.id)+'" aria-pressed="'+(S.cat===k.id)+'">'+esc(k.name)+' <i class="num">'+c[k.id]+'</i></button>'});
+ data.categories.forEach(function(k){h+='<button class="cat" data-act="cat" data-id="'+esc(k.id)+'" aria-pressed="'+(S.cat===k.id)+'">'+esc(k.name)+' <i class="num">'+c[k.id]+'</i></button>'});
  return h;
 }
 function renderGrid(){
  var g=document.getElementById("grid");if(!g)return;
  var list=visiblePieces();
- g.innerHTML=list.length?list.map(cardHTML).join(""):'<div class="none" style="grid-column:1/-1">ما وجدنا قطعة بهذا الوصف. جربي كلمة أخرى أو رقم القطعة.</div>';
+ g.innerHTML=list.length?list.map(cardHTML).join(""):(S.cat!=="all"&&!S.q.trim()&&!counts()[S.cat]?'<div class="none" style="grid-column:1/-1">قطع قسم «'+esc(catName(S.cat))+'» تُضاف قريبًا. تابعينا أو راسلينا على واتساب للسؤال عنها.</div>':'<div class="none" style="grid-column:1/-1">ما وجدنا قطعة بهذا الوصف. جربي كلمة أخرى أو رقم القطعة.</div>');
  var cs=document.getElementById("cats");if(cs)cs.innerHTML=catsHTML();
  var n=document.getElementById("count");if(n)n.textContent=list.length+" قطعة";
 }
@@ -425,7 +425,7 @@ function piecesTab(){
  return h+'</tbody></table></div>';
 }
 function catsTab(){
- var h='<div class="hint">غيّري أسماء الأقسام أو أضيفي قسمًا جديدًا. الأقسام الفارغة لا تظهر للزبائن.</div><div class="cat-list">';
+ var h='<div class="hint">غيّري أسماء الأقسام أو أضيفي قسمًا جديدًا. الأقسام الفارغة تظهر للزبائن بعبارة «قريبًا».</div><div class="cat-list">';
  data.categories.forEach(function(c,i){var n=data.pieces.filter(function(p){return p.cat===c.id}).length;
   h+='<div class="cat-row"><input type="text" data-cat="'+esc(c.id)+'" value="'+esc(c.name)+'" aria-label="اسم القسم"><small>'+n+' قطعة</small>'+
   '<button class="abtn" data-act="cat-up" data-id="'+esc(c.id)+'"'+(i===0?" disabled":"")+' aria-label="تقديم">↑</button>'+
