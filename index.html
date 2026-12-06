@@ -77,6 +77,9 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .a2-del{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px;font:inherit;cursor:pointer}
 .a2-del.armed{background:var(--danger);color:#fff}
 .foot-admin{color:var(--muted);text-decoration:none;font-size:12px;opacity:.75}
+.a2-f > span em{font-style:normal;font-size:12px;opacity:.85}
+.a2-naming{color:var(--plum);animation:a2p 1.2s ease-in-out infinite}
+@keyframes a2p{50%{opacity:.4}}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -688,7 +691,7 @@ function drawAdmin(){
  else if(A.view==="form"){var p=A.edit||{};var isNew=!p.code;var img=A.imgPreview||safeImg(p.img);
   h=admTop("",true)+'<form class="a2-in a2-body" data-f="piece"><h2>'+(isNew?"إضافة قطعة جديدة":"تعديل "+esc(p.code))+'</h2>'+
   '<label class="a2-photo'+(img?" has":"")+'"><input id="a2-file" type="file" accept="image/*">'+(img?'<img alt="" src="'+esc(img)+'"><span>اضغطي لتغيير الصورة</span>':'<span class="a2-cam">📷</span><b>صوّري القطعة أو اختاري صورة</b><span>من الكاميرا أو ألبوم الصور</span>')+'</label>'+
-  '<label class="a2-f"><span>اسم القطعة *</span><input id="a2-name" required value="'+esc(p.name||"")+'" placeholder="مثال: طقم اللؤلؤ الملكي"></label>'+
+  '<label class="a2-f"><span>اسم القطعة '+(A.naming?"<em class=\"a2-naming\">✨ جاري اختيار اسم من الصورة…</em>":"<em>(يُختار تلقائيًا من الصورة، وتقدرين تعدّلينه)</em>")+'</span><input id="a2-name" value="'+esc(p.name||"")+'" placeholder="يُكتب تلقائيًا بعد اختيار الصورة"></label>'+
   '<label class="a2-f"><span>القسم</span><select id="a2-pcat">'+data.categories.map(function(c){return '<option value="'+esc(c.name)+'"'+(catName(p.cat)===c.name||(!p.cat&&A.cat===c.id)?" selected":"")+'>'+esc(c.name)+'</option>'}).join("")+'<option value="__new">+ قسم جديد…</option></select></label>'+
   '<label class="a2-f" id="a2-newcat-w" hidden><span>اسم القسم الجديد</span><input id="a2-newcat"></label>'+
   '<div class="a2-row"><label class="a2-f"><span>السعر (ر.س)</span><input id="a2-price" type="number" inputmode="numeric" min="0" value="'+(hasPrice(p)?esc(p.price):"")+'"></label><label class="a2-f"><span>السعر قبل الخصم</span><input id="a2-old" type="number" inputmode="numeric" min="0" value="'+(p.oldPrice!==""&&p.oldPrice!=null?esc(p.oldPrice):"")+'" placeholder="اختياري"></label></div>'+
@@ -711,8 +714,8 @@ function admClick(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.get
   case "close":closeAdmin();break;
   case "logout":A.pin="";lsSet("mj-pin","");A.view="login";drawAdmin();break;
   case "back":A.view="list";A.edit=null;A.img=null;A.imgPreview="";A.err="";drawAdmin();break;
-  case "new":A.edit={};A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
-  case "edit":A.edit=JSON.parse(JSON.stringify(findPiece(code)||{}));A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
+  case "new":A.edit={};A.lastAuto="";A.naming=false;A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
+  case "edit":A.edit=JSON.parse(JSON.stringify(findPiece(code)||{}));A.lastAuto="";A.naming=false;A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
   case "pinchg":A.err="";A.view="pin";drawAdmin();break;
   case "quick":var d=A.dirty[code];if(!d)break;t.disabled=true;t.textContent="جاري الحفظ…";
    api({action:"update",pin:A.pin,code:code,piece:d}).then(function(j){if(!j.ok){toast(errText(j.error));drawAdmin();return}var p=findPiece(code);if(p){if("price" in d)p.price=d.price===""?"":Number(d.price);if(d.status)p.status=d.status}delete A.dirty[code];toast("تم حفظ "+code);renderStore();drawAdmin()}).catch(function(){toast(errText());drawAdmin()});break;
@@ -728,9 +731,11 @@ function admChange(e){var t=e.target;
  if(t.id==="a2-pcat"){toggleNewCat(t);return}
  if(t.getAttribute("data-q")){admInput(e);return}
  if(t.id==="a2-file"&&t.files&&t.files[0]){var lbl=t.closest(".a2-photo");lbl.classList.add("busy");
-  compress(t.files[0],1400,.85).then(function(r){A.img=r.canvas.toDataURL("image/jpeg",.84);A.imgPreview=A.img;snapshotForm();drawAdmin()}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()})}}
+  compress(t.files[0],1400,.85).then(function(r){A.img=r.canvas.toDataURL("image/jpeg",.84);A.imgPreview=A.img;snapshotForm();drawAdmin();autoName(r.canvas)}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()})}}
 function digits(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
 function val(id){var el=document.getElementById(id);return el?el.value:""}
+function autoName(cv){var p=A.edit;if(!p)return;snapshotForm();if(p.name&&p.name.trim()&&p.name!==A.lastAuto)return;var c=document.createElement("canvas"),k=Math.min(1,640/Math.max(cv.width,cv.height));c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);c.getContext("2d").drawImage(cv,0,0,c.width,c.height);var catName=(data.categories.find(function(x){return x.id===p.cat})||{}).name||"";A.naming=true;drawAdmin();
+ api({action:"suggestName",pin:A.pin,image:c.toDataURL("image/jpeg",.8),cat:catName}).then(function(j){A.naming=false;if(A.edit===p&&A.view==="form")snapshotForm();if(A.edit===p&&j&&j.ok&&j.name&&(!p.name.trim()||p.name===A.lastAuto)){p.name=j.name;A.lastAuto=j.name}if(A.view==="form")drawAdmin()}).catch(function(){A.naming=false;if(A.view==="form")drawAdmin()})}
 function snapshotForm(){if(A.view!=="form"||!A.edit)return;var p=A.edit;p.name=val("a2-name");var c=val("a2-pcat");p.cat=c==="__new"?"":(data.categories.find(function(x){return x.name===c})||{}).id||"";p.price=val("a2-price");p.oldPrice=val("a2-old");var r=A.el.querySelector('input[name="a2-st"]:checked');p.status=r?r.value:"ok";p.stone=val("a2-stone");p.metal=val("a2-metal");p.desc=val("a2-desc");var n=document.getElementById("a2-new");p.isNew=n?n.checked:false;var hd=document.getElementById("a2-hide");p.hidden=hd?hd.checked:false}
 function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
  if(kind==="login"||kind==="setup"||kind==="pin"){var pin=digits(val("a2-pin").trim());if(!/^\d{4,8}$/.test(pin)){A.err=errText("pin_format");drawAdmin();return}
@@ -738,7 +743,7 @@ function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
   A.busy=true;drawAdmin();
   var body=kind==="login"?{action:"check",pin:pin}:kind==="setup"?{action:"setup",pin:pin,token:setupToken()}:{action:"changePin",pin:A.pin,newPin:pin};
   api(body).then(function(j){A.busy=false;if(!j.ok){if(j.error==="pin_exists"){history.replaceState(null,"",location.pathname+"#admin");A.view="login"}A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
- if(kind==="piece"){snapshotForm();var p=A.edit;if(!p.name.trim()){A.err=errText("name_required");drawAdmin();return}
+ if(kind==="piece"){snapshotForm();var p=A.edit;if(A.naming){A.err="لحظة، جاري اختيار الاسم…";drawAdmin();return}if(!p.name.trim()&&(p.code||!A.img)){A.err=errText("name_required");drawAdmin();return}
   var catLabel=val("a2-pcat")==="__new"?val("a2-newcat").trim():val("a2-pcat");if(!catLabel){A.err="اكتبي اسم القسم الجديد.";drawAdmin();return}
   var piece={name:p.name,cat:catLabel,price:p.price,oldPrice:p.oldPrice,status:p.status,isNew:p.isNew,stone:p.stone,metal:p.metal,desc:p.desc,hidden:p.hidden};
   A.busy=true;drawAdmin();
