@@ -80,6 +80,19 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .a2-f > span em{font-style:normal;font-size:12px;opacity:.85}
 .a2-naming{color:var(--plum);animation:a2p 1.2s ease-in-out infinite}
 @keyframes a2p{50%{opacity:.4}}
+.a2-add2{background:var(--surface);color:var(--plum);border:1.5px solid var(--plum);font-size:16px;padding:14px}
+.a2-card{display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--rose) 18%,var(--surface));border:1px solid var(--line);border-radius:14px;padding:14px}
+.a2-card span{color:var(--muted);font-size:13px}
+.a2-card button{align-self:flex-start}
+.a2-steps{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;line-height:1.7}
+.a2-steps a{color:var(--plum);font-weight:600}
+.a2-bpick{min-height:140px}
+.a2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.a2-bi{position:relative;border-radius:12px;overflow:hidden;background:var(--tile);border:2px solid transparent}
+.a2-bi img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.a2-bi span{position:absolute;inset-inline:0;bottom:0;background:rgba(20,10,15,.72);color:#fff;font-size:11px;padding:4px 6px;line-height:1.4}
+.a2-bi.a2-up{opacity:.7}.a2-bi.a2-ok{border-color:#2e8b57}.a2-bi.a2-err{border-color:var(--danger)}
+.a2-x{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,10,15,.7);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -665,7 +678,7 @@ function openAdmin(){
  if(!A.el){A.el=document.createElement("div");A.el.className="adm2";A.el.setAttribute("role","dialog");A.el.setAttribute("aria-modal","true");A.el.setAttribute("aria-label","إدارة المتجر");document.body.appendChild(A.el);
   A.el.addEventListener("click",admClick);A.el.addEventListener("input",admInput);A.el.addEventListener("change",admChange);A.el.addEventListener("submit",function(e){e.preventDefault();admSubmit(e.target)})}
  document.documentElement.classList.add("adm-open");
- if(!API){A.view="noapi"}else if(setupToken()){A.view="setup"}else{A.pin=lsGet("mj-pin");A.view=A.pin?"list":"login";if(A.pin)api({action:"check",pin:A.pin}).then(function(j){if(!j.ok){A.pin="";lsSet("mj-pin","");A.view="login";A.err=errText(j.error);drawAdmin()}}).catch(function(){})}
+ if(!API){A.view="noapi"}else if(setupToken()){A.view="setup"}else{A.pin=lsGet("mj-pin");A.view=A.pin?"list":"login";if(A.pin)api({action:"check",pin:A.pin}).then(function(j){if(j.ok)aiStatus();if(!j.ok){A.pin="";lsSet("mj-pin","");A.view="login";A.err=errText(j.error);drawAdmin()}}).catch(function(){})}
  drawAdmin();
 }
 function closeAdmin(){if(A.el){A.el.remove();A.el=null}document.documentElement.classList.remove("adm-open");if(/^#admin/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
@@ -681,7 +694,7 @@ function drawAdmin(){
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"لحظة…":setup?"حفظ الرقم والدخول":"دخول")+'</button></form>'}
  else if(A.view==="list"){
   var q=A.q.trim().toLowerCase();var list=data.pieces.filter(function(p){return (A.cat==="all"||p.cat===A.cat)&&(!q||(p.name+" "+p.code).toLowerCase().indexOf(q)>=0)});
-  h=admTop("إدارة القطع")+'<div class="a2-in a2-body"><button class="a2-add" data-a="new"><span>+</span> إضافة قطعة جديدة</button>'+
+  h=admTop("إدارة القطع")+'<div class="a2-in a2-body"><button class="a2-add" data-a="new"><span>+</span> إضافة قطعة جديدة</button><button class="a2-add a2-add2" data-a="bulk"><span>⧉</span> إضافة عدة قطع مرة وحدة</button>'+(A.ai===false?'<div class="a2-card"><b>✨ تسمية القطع تلقائيًا من الصورة</b><span>غير مفعّلة بعد. تحتاج مفتاح مجاني من Google مرة وحدة فقط.</span><button class="a2-pri a2-sm" data-a="aikey">تفعيل</button></div>':"")+
   '<div class="a2-tools"><input id="a2-q" type="search" placeholder="ابحثي بالاسم أو الرقم" value="'+esc(A.q)+'" aria-label="بحث"><select id="a2-cat" aria-label="القسم"><option value="all">كل الأقسام ('+data.pieces.length+')</option>'+data.categories.map(function(c){var n=data.pieces.filter(function(p){return p.cat===c.id}).length;return '<option value="'+esc(c.id)+'"'+(A.cat===c.id?" selected":"")+'>'+esc(c.name)+' ('+n+')</option>'}).join("")+'</select></div>'+
   '<p class="a2-note">غيّري السعر أو الحالة واضغطي «حفظ» تحت القطعة. لتغيير الصورة أو الاسم اضغطي «تعديل».</p><div class="a2-list">'+
   list.map(function(p){var d=A.dirty[p.code];return '<div class="a2-item" data-code="'+esc(p.code)+'"><div class="a2-th">'+(safeImg(p.img)?'<img loading="lazy" alt="" src="'+esc(safeImg(p.img))+'">':"")+'</div><div class="a2-mid"><span class="a2-code">'+esc(p.code)+' · '+esc(catName(p.cat))+(p.hidden?' · مخفية':"")+'</span><b>'+esc(p.name)+'</b>'+
@@ -703,6 +716,19 @@ function drawAdmin(){
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+
   '<button class="a2-pri a2-big" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"جاري الحفظ…":isNew?"إضافة القطعة للموقع":"حفظ التعديلات")+'</button>'+
   (isNew?"":'<button type="button" class="a2-del'+(A.confirmDel?" armed":"")+'" data-a="del">'+(A.confirmDel?"اضغطي مرة ثانية لحذف القطعة نهائيًا":"حذف القطعة")+'</button>')+'</form>'}
+ else if(A.view==="bulk"){var B=A.bulk;var busy=B.running;
+  h=admTop("",true)+'<form class="a2-in a2-body" data-f="bulk"><h2>إضافة عدة قطع</h2><p class="a2-note">اختاري القسم، ثم اختاري صور القطع كلها مرة وحدة. كل صورة تصير قطعة'+(A.ai?' ويُكتب اسمها تلقائيًا':'')+'، وبعدها تحطين الأسعار من قائمة القطع.</p>'+
+  '<label class="a2-f"><span>القسم</span><select id="a2-bcat"'+(busy?" disabled":"")+'>'+data.categories.map(function(c){return '<option'+(B.cat===c.name?" selected":"")+'>'+esc(c.name)+'</option>'}).join("")+'</select></label>'+
+  '<label class="a2-f"><span>السعر لكل القطع (اختياري)</span><input id="a2-bprice" type="number" inputmode="decimal" min="0" placeholder="اتركيه فاضي وحطي كل سعر بعدين" value="'+esc(B.price||"")+'"'+(busy?" disabled":"")+'></label>'+
+  '<label class="a2-chk"><input type="checkbox" id="a2-bnew"'+(B.isNew?" checked":"")+(busy?" disabled":"")+'> علّميها «جديد»</label>'+
+  '<label class="a2-photo a2-bpick'+(busy?" busy":"")+'"><input id="a2-bfiles" type="file" accept="image/*" multiple'+(busy?" disabled":"")+'><span class="a2-cam">🖼️</span><b>'+(B.items.length?"أضيفي صور ثانية":"اختاري صور القطع")+'</b><span>تقدرين تحددين أكثر من صورة من الألبوم</span></label>'+
+  (B.items.length?'<div class="a2-grid">'+B.items.map(function(it,i){return '<div class="a2-bi a2-'+it.st+'"><img alt="" src="'+esc(it.thumb)+'">'+(it.st==="wait"&&!busy?'<button type="button" class="a2-x" data-a="bdrop" data-code="'+i+'" aria-label="إزالة">×</button>':'')+'<span>'+(it.st==="wait"?"جاهزة":it.st==="up"?"جاري الرفع…":it.st==="ok"?esc(it.code+" · "+it.name):"ما انرفعت")+'</span></div>'}).join("")+'</div>':'')+
+  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+
+  (B.done?'<button class="a2-pri a2-big" type="button" data-a="back">تم، ارجعي لقائمة القطع</button>':'<button class="a2-pri a2-big" type="submit"'+(busy||!B.items.length?" disabled":"")+'>'+(busy?"جاري رفع "+B.n+" من "+B.items.length+"…":"رفع "+(B.items.length||"")+" قطع للموقع")+'</button>')+'</form>'}
+ else if(A.view==="aikey"){
+  h=admTop("",true)+'<form class="a2-in a2-body" data-f="aikey"><h2>تفعيل التسمية التلقائية</h2><p class="a2-note">مرة وحدة فقط، ومجانية:</p><ol class="a2-steps"><li>افتحي <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">صفحة مفاتيح Google AI Studio</a> بنفس حساب Google حقك.</li><li>اضغطي «Create API key» (إنشاء مفتاح)، ثم انسخي المفتاح.</li><li>ارجعي هنا والصقيه في الخانة واضغطي «تفعيل».</li></ol>'+
+  '<label class="a2-f"><span>المفتاح</span><input id="a2-key" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>'+
+  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"لحظة…":"تفعيل")+'</button></form>'}
  else if(A.view==="pin"){h=admTop("",true)+'<form class="a2-in a2-body a2-login" data-f="pin"><h2>تغيير الرقم السري</h2><label class="a2-f"><span>الرقم الجديد</span><input id="a2-pin" type="password" inputmode="numeric" maxlength="8" required></label><label class="a2-f"><span>أعيديه للتأكيد</span><input id="a2-pin2" type="password" inputmode="numeric" maxlength="8" required></label>'+(A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>حفظ</button></form>'}
  var sc=A.el.scrollTop;A.el.innerHTML=h;A.el.scrollTop=sc;
  var cs=document.getElementById("a2-pcat");if(cs)toggleNewCat(cs);
@@ -713,9 +739,12 @@ function admClick(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.get
  switch(a){
   case "close":closeAdmin();break;
   case "logout":A.pin="";lsSet("mj-pin","");A.view="login";drawAdmin();break;
-  case "back":A.view="list";A.edit=null;A.img=null;A.imgPreview="";A.err="";drawAdmin();break;
+  case "back":if(A.view==="bulk"&&A.bulk&&A.bulk.running){toast("انتظري لين يخلص الرفع");break}A.view="list";A.edit=null;A.img=null;A.imgPreview="";A.err="";drawAdmin();break;
   case "new":A.edit={};A.lastAuto="";A.naming=false;A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
   case "edit":A.edit=JSON.parse(JSON.stringify(findPiece(code)||{}));A.lastAuto="";A.naming=false;A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
+  case "bulk":A.err="";A.bulk={cat:(data.categories[0]||{}).name||"",price:"",isNew:true,items:[],running:false,done:false,n:0};A.view="bulk";drawAdmin();A.el.scrollTop=0;break;
+  case "bdrop":if(A.bulk&&!A.bulk.running){A.bulk.items.splice(+code,1);drawAdmin()}break;
+  case "aikey":A.err="";A.view="aikey";drawAdmin();break;
   case "pinchg":A.err="";A.view="pin";drawAdmin();break;
   case "quick":var d=A.dirty[code];if(!d)break;t.disabled=true;t.textContent="جاري الحفظ…";
    api({action:"update",pin:A.pin,code:code,piece:d}).then(function(j){if(!j.ok){toast(errText(j.error));drawAdmin();return}var p=findPiece(code);if(p){if("price" in d)p.price=d.price===""?"":Number(d.price);if(d.status)p.status=d.status}delete A.dirty[code];toast("تم حفظ "+code);renderStore();drawAdmin()}).catch(function(){toast(errText());drawAdmin()});break;
@@ -730,19 +759,29 @@ function admChange(e){var t=e.target;
  if(t.id==="a2-cat"){A.cat=t.value;drawAdmin();return}
  if(t.id==="a2-pcat"){toggleNewCat(t);return}
  if(t.getAttribute("data-q")){admInput(e);return}
+ if(t.id==="a2-bcat"){A.bulk.cat=t.value;return}
+ if(t.id==="a2-bnew"){A.bulk.isNew=t.checked;return}
+ if(t.id==="a2-bfiles"&&t.files&&t.files.length){var fs=[].slice.call(t.files);A.bulk.price=val("a2-bprice");t.closest(".a2-photo").classList.add("busy");
+  fs.reduce(function(pr,f){return pr.then(function(){return compress(f,1400,.85).then(function(r){var k=Math.min(1,240/Math.max(r.canvas.width,r.canvas.height)),c=document.createElement("canvas");c.width=Math.round(r.canvas.width*k);c.height=Math.round(r.canvas.height*k);c.getContext("2d").drawImage(r.canvas,0,0,c.width,c.height);A.bulk.items.push({img:r.canvas.toDataURL("image/jpeg",.84),thumb:c.toDataURL("image/jpeg",.7),st:"wait"})}).catch(function(){})})},Promise.resolve()).then(function(){A.err="";drawAdmin()});return}
  if(t.id==="a2-file"&&t.files&&t.files[0]){var lbl=t.closest(".a2-photo");lbl.classList.add("busy");
   compress(t.files[0],1400,.85).then(function(r){A.img=r.canvas.toDataURL("image/jpeg",.84);A.imgPreview=A.img;snapshotForm();drawAdmin();autoName(r.canvas)}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()})}}
 function digits(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
 function val(id){var el=document.getElementById(id);return el?el.value:""}
 function autoName(cv){var p=A.edit;if(!p)return;snapshotForm();if(p.name&&p.name.trim()&&p.name!==A.lastAuto)return;var c=document.createElement("canvas"),k=Math.min(1,640/Math.max(cv.width,cv.height));c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);c.getContext("2d").drawImage(cv,0,0,c.width,c.height);var catName=(data.categories.find(function(x){return x.id===p.cat})||{}).name||"";A.naming=true;drawAdmin();
  api({action:"suggestName",pin:A.pin,image:c.toDataURL("image/jpeg",.8),cat:catName}).then(function(j){A.naming=false;if(A.edit===p&&A.view==="form")snapshotForm();if(A.edit===p&&j&&j.ok&&j.name&&(!p.name.trim()||p.name===A.lastAuto)){p.name=j.name;A.lastAuto=j.name}if(A.view==="form")drawAdmin()}).catch(function(){A.naming=false;if(A.view==="form")drawAdmin()})}
+function aiStatus(){api({action:"aiStatus",pin:A.pin}).then(function(j){if(j&&j.ok){A.ai=!!j.ai;if(A.view==="list")drawAdmin()}}).catch(function(){})}
 function snapshotForm(){if(A.view!=="form"||!A.edit)return;var p=A.edit;p.name=val("a2-name");var c=val("a2-pcat");p.cat=c==="__new"?"":(data.categories.find(function(x){return x.name===c})||{}).id||"";p.price=val("a2-price");p.oldPrice=val("a2-old");var r=A.el.querySelector('input[name="a2-st"]:checked');p.status=r?r.value:"ok";p.stone=val("a2-stone");p.metal=val("a2-metal");p.desc=val("a2-desc");var n=document.getElementById("a2-new");p.isNew=n?n.checked:false;var hd=document.getElementById("a2-hide");p.hidden=hd?hd.checked:false}
 function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
  if(kind==="login"||kind==="setup"||kind==="pin"){var pin=digits(val("a2-pin").trim());if(!/^\d{4,8}$/.test(pin)){A.err=errText("pin_format");drawAdmin();return}
   if(kind!=="login"&&pin!==digits(val("a2-pin2")).trim()){A.err="الرقمين مختلفين. اكتبيه مرة ثانية.";drawAdmin();return}
   A.busy=true;drawAdmin();
   var body=kind==="login"?{action:"check",pin:pin}:kind==="setup"?{action:"setup",pin:pin,token:setupToken()}:{action:"changePin",pin:A.pin,newPin:pin};
-  api(body).then(function(j){A.busy=false;if(!j.ok){if(j.error==="pin_exists"){history.replaceState(null,"",location.pathname+"#admin");A.view="login"}A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+  api(body).then(function(j){A.busy=false;if(!j.ok){if(j.error==="pin_exists"){history.replaceState(null,"",location.pathname+"#admin");A.view="login"}A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin();aiStatus()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+ if(kind==="aikey"){var key=val("a2-key").trim();if(!key){A.err="الصقي المفتاح أول.";drawAdmin();return}A.busy=true;drawAdmin();
+  api({action:"setAiKey",pin:A.pin,key:key}).then(function(j){A.busy=false;if(!j.ok){A.err=j.error==="bad_key"?"المفتاح ما اشتغل. تأكدي إنك نسختيه كامل وجربي مرة ثانية.":errText(j.error);drawAdmin();return}A.ai=true;toast("تم تفعيل التسمية التلقائية ✨");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+ if(kind==="bulk"){var B=A.bulk;if(B.running)return;B.price=val("a2-bprice");B.cat=val("a2-bcat");var todo=B.items.filter(function(it){return it.st==="wait"||it.st==="err"});if(!todo.length)return;B.running=true;B.n=0;A.err="";drawAdmin();
+  todo.reduce(function(pr,it){return pr.then(function(){B.n++;it.st="up";drawAdmin();
+    return api({action:"add",pin:A.pin,piece:{name:"",cat:B.cat,price:B.price,status:"ok",isNew:B.isNew},image:it.img}).then(function(j){if(j&&j.ok){it.st="ok";it.code=j.code;it.name=j.name||""}else{it.st="err";if(j&&(j.error==="bad_pin"||j.error==="locked"))A.err=errText(j.error)}}).catch(function(){it.st="err"})})},Promise.resolve()).then(function(){B.running=false;var bad=B.items.filter(function(x){return x.st==="err"}).length;B.done=!bad;if(bad)A.err=bad+" صورة ما انرفعت. اضغطي الزر مرة ثانية عشان أعيد رفعها.";else toast("تمت إضافة "+B.items.length+" قطع للموقع");drawAdmin();refreshData()});return}
  if(kind==="piece"){snapshotForm();var p=A.edit;if(A.naming){A.err="لحظة، جاري اختيار الاسم…";drawAdmin();return}if(!p.name.trim()&&(p.code||!A.img)){A.err=errText("name_required");drawAdmin();return}
   var catLabel=val("a2-pcat")==="__new"?val("a2-newcat").trim():val("a2-pcat");if(!catLabel){A.err="اكتبي اسم القسم الجديد.";drawAdmin();return}
   var piece={name:p.name,cat:catLabel,price:p.price,oldPrice:p.oldPrice,status:p.status,isNew:p.isNew,stone:p.stone,metal:p.metal,desc:p.desc,hidden:p.hidden};
