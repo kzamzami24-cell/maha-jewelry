@@ -95,6 +95,19 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .a2-x{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,10,15,.7);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 .a2-bulkgo{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 8px 24px rgba(40,10,25,.35)}
 .a2-bi span{font-size:11.5px}
+.a2-x.armed{background:var(--danger)}
+.looks{padding-block:6px 4px}
+.looks .sec-h{margin-top:34px}
+.looks-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,26%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+@media (max-width:640px){.looks-row{grid-auto-columns:68%}}
+.look{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--tile);scroll-snap-align:start;aspect-ratio:3/4;box-shadow:0 10px 30px -12px rgba(67,24,47,.45)}
+.look[data-look]{cursor:pointer}
+.look img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.look[data-look]:hover img{transform:scale(1.04)}
+.look figcaption{position:absolute;inset-inline:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(30,8,20,.85));color:#fff;display:flex;flex-direction:column;gap:2px}
+.look figcaption b{font-family:var(--f-display);font-size:18px;font-weight:600}
+.look figcaption span{font-size:12.5px;color:var(--rose)}
+.look:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -429,6 +442,7 @@ function renderStore(){
    '<div>'+IC.gem+'<p style="margin:0"><b>رقم خاص لكل قطعة</b><span>أرسلي رقم القطعة ونجهّزها لك</span></p></div>'+
    '<div>'+IC.wa+'<p style="margin:0"><b>الطلب برسالة واحدة</b><span>زر واتساب جاهز في صفحة كل قطعة</span></p></div>'+
    '</div></section>';
+ h+=looksHtml();
  h+='<main class="wrap" id="pieces"><div class="sec-h"><div><h2>القطع والأسعار</h2><p>'+(data.updated?'آخر تحديث للأسعار: '+esc(dateStr(data.updated)):"")+'</p></div><span id="count" class="num" style="color:var(--muted)"></span></div>'+
    '<div class="cats" id="cats" role="toolbar" aria-label="الأقسام"></div>'+
    '<div class="tools"><label class="search">'+IC.search+'<span class="sr">ابحثي</span><input id="q" type="search" placeholder="ابحثي باسم القطعة أو رقمها" value="'+esc(S.q)+'"></label>'+
@@ -659,11 +673,16 @@ function applySheet(rows){
   pieces.push({id:code||("row"+k),code:code,name:name||code,cat:cid||"",price:num(g("price")),oldPrice:num(g("old")),status:/نفد/.test(s)?"sold":/طلب/.test(s)?"order":"ok",isNew:yes(g("isNew")),stone:g("stone"),metal:g("metal"),desc:g("desc"),img:driveImg(g("img")),hidden:yes(g("hidden"))})});
  data.pieces=pieces;data.updated=null
 }
+function looksHtml(){var L=(data.looks||[]).filter(function(l){return l&&l.img});if(!L.length)return "";
+ return '<section class="looks" id="looks"><div class="wrap"><div class="sec-h"><div><h2>إطلالات مها</h2><p>نجمات اخترن قطعنا وتألّقن بها</p></div></div><div class="looks-row" role="list">'+L.map(function(l){var p=l.code?data.pieces.find(function(x){return x.code===l.code&&!x.hidden}):null;
+  return '<figure class="look" role="listitem"'+(p?' data-look="'+esc(p.code)+'" tabindex="0"':'')+'><img loading="lazy" alt="'+esc(l.name||"إطلالة من مجوهرات مها")+'" src="'+esc(driveImg(l.img))+'"><figcaption>'+(l.name?'<b>'+esc(l.name)+'</b>':'')+(p?'<span>'+esc(p.name)+' · شوفي القطعة ‹</span>':'')+'</figcaption></figure>'}).join("")+'</div></div></section>'}
+document.addEventListener("click",function(e){var f=e.target.closest&&e.target.closest("[data-look]");if(!f)return;var p=data.pieces.find(function(x){return x.code===f.getAttribute("data-look")});if(p){S.open=p.id;renderStore()}});
+document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var f=e.target.closest&&e.target.closest("[data-look]");if(f)f.click()});
 function loadSheet(){
  var api=String(data.settings.apiUrl||"");
  function csv(){var u=data.settings.sheetCsv;if(!u||!/^https:\/\/docs\.google\.com\//.test(u))return;
  fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){applySheet(parseCSV(txt));renderStore();openFromHash()}).catch(function(){})}
- if(/^https:\/\/script\.google\.com\//.test(api)){fetch(api+(api.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.rows)throw 0;applySheet(j.rows);renderStore();openFromHash()}).catch(csv)}else csv();
+ if(/^https:\/\/script\.google\.com\//.test(api)){fetch(api+(api.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.rows)throw 0;data.looks=j.looks||[];applySheet(j.rows);renderStore();openFromHash()}).catch(csv)}else csv();
 }
 
 /* ---------- standalone owner admin (Google Apps Script backend) ---------- */
@@ -674,7 +693,7 @@ function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}c
 function api(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"}).then(function(r){return r.json()})}
 function apiList(){return fetch(API+(API.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()})}
 function errText(e){return({bad_pin:"الرقم السري غير صحيح.",locked:"محاولات كثيرة خاطئة. انتظري ربع ساعة وجربي مرة ثانية.",no_pin:"ما تم اختيار رقم سري بعد. افتحي رابط التفعيل اللي وصلك.",pin_format:"الرقم السري لازم يكون من 4 إلى 8 أرقام.",pin_exists:"الرقم السري مختار من قبل. اكتبيه هنا للدخول.",bad_token:"رابط التفعيل غير صحيح.",name_required:"اكتبي اسم القطعة.",not_found:"ما لقيت القطعة، يمكن انحذفت. حدّثي الصفحة.",server:"صار خطأ في الحفظ. جربي مرة ثانية."})[e]||"تعذّر الاتصال. تأكدي من الإنترنت وجربي مرة ثانية."}
-function refreshData(){if(!API)return Promise.resolve();return apiList().then(function(j){if(j&&j.rows){applySheet(j.rows);renderStore();if(A.el)drawAdmin()}}).catch(function(){})}
+function refreshData(){if(!API)return Promise.resolve();return apiList().then(function(j){if(j&&j.rows){data.looks=j.looks||[];applySheet(j.rows);renderStore();if(A.el)drawAdmin()}}).catch(function(){})}
 function setupToken(){var m=(location.hash||"").match(/^#admin-([a-f0-9]{8,})$/);return m?m[1]:""}
 function openAdmin(){
  if(!A.el){A.el=document.createElement("div");A.el.className="adm2";A.el.setAttribute("role","dialog");A.el.setAttribute("aria-modal","true");A.el.setAttribute("aria-label","إدارة المتجر");document.body.appendChild(A.el);
@@ -696,7 +715,7 @@ function drawAdmin(){
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri" type="submit"'+(A.busy?" disabled":"")+'>'+(A.busy?"لحظة…":setup?"حفظ الرقم والدخول":"دخول")+'</button></form>'}
  else if(A.view==="list"){
   var q=A.q.trim().toLowerCase();var list=data.pieces.filter(function(p){return (A.cat==="all"||p.cat===A.cat)&&(!q||(p.name+" "+p.code).toLowerCase().indexOf(q)>=0)});
-  h=admTop("إدارة القطع")+'<div class="a2-in a2-body"><button class="a2-add" data-a="new"><span>+</span> إضافة قطعة جديدة</button><button class="a2-add a2-add2" data-a="bulk"><span>⧉</span> إضافة عدة قطع مرة وحدة</button>'+(A.ai===false?'<div class="a2-card"><b>✨ تسمية القطع تلقائيًا من الصورة</b><span>غير مفعّلة بعد. تحتاج مفتاح مجاني من Google مرة وحدة فقط.</span><button class="a2-pri a2-sm" data-a="aikey">تفعيل</button></div>':"")+
+  h=admTop("إدارة القطع")+'<div class="a2-in a2-body"><button class="a2-add" data-a="new"><span>+</span> إضافة قطعة جديدة</button><button class="a2-add a2-add2" data-a="bulk"><span>⧉</span> إضافة عدة قطع مرة وحدة</button><button class="a2-add a2-add2" data-a="looks"><span>✨</span> إطلالات مها ('+(data.looks||[]).length+')</button>'+(A.ai===false?'<div class="a2-card"><b>✨ تسمية القطع تلقائيًا من الصورة</b><span>غير مفعّلة بعد. تحتاج مفتاح مجاني من Google مرة وحدة فقط.</span><button class="a2-pri a2-sm" data-a="aikey">تفعيل</button></div>':"")+
   '<div class="a2-tools"><input id="a2-q" type="search" placeholder="ابحثي بالاسم أو الرقم" value="'+esc(A.q)+'" aria-label="بحث"><select id="a2-cat" aria-label="القسم"><option value="all">كل الأقسام ('+data.pieces.length+')</option>'+data.categories.map(function(c){var n=data.pieces.filter(function(p){return p.cat===c.id}).length;return '<option value="'+esc(c.id)+'"'+(A.cat===c.id?" selected":"")+'>'+esc(c.name)+' ('+n+')</option>'}).join("")+'</select></div>'+
   '<p class="a2-note">غيّري السعر أو الحالة واضغطي «حفظ» تحت القطعة. لتغيير الصورة أو الاسم اضغطي «تعديل».</p><div class="a2-list">'+
   list.map(function(p){var d=A.dirty[p.code];return '<div class="a2-item" data-code="'+esc(p.code)+'"><div class="a2-th">'+(safeImg(p.img)?'<img loading="lazy" alt="" src="'+esc(safeImg(p.img))+'">':"")+'</div><div class="a2-mid"><span class="a2-code">'+esc(p.code)+' · '+esc(catName(p.cat))+(p.hidden?' · مخفية':"")+'</span><b>'+esc(p.name)+'</b>'+
@@ -727,6 +746,13 @@ function drawAdmin(){
   (B.items.length?'<div class="a2-grid">'+B.items.map(function(it,i){return '<div class="a2-bi a2-'+it.st+'"><img alt="" src="'+esc(it.thumb)+'">'+(it.st==="wait"&&!busy?'<button type="button" class="a2-x" data-a="bdrop" data-code="'+i+'" aria-label="إزالة">×</button>':'')+'<span>'+(it.st==="wait"?(it.naming?"✨ جاري اختيار الاسم…":it.name?esc(it.name):"جاهزة للرفع"):it.st==="up"?"جاري الرفع…":it.st==="ok"?esc(it.code+" · "+it.name):"ما انرفعت")+'</span></div>'}).join("")+'</div>':'')+
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+
   (B.done?'<button class="a2-pri a2-big" type="button" data-a="back">تم، ارجعي لقائمة القطع</button>':'<button class="a2-pri a2-big a2-bulkgo" type="submit"'+(busy||!B.items.length?" disabled":"")+'>'+(busy?"جاري رفع "+B.n+" من "+B.items.length+"…":"رفع "+(B.items.length||"")+" قطع للموقع")+'</button>')+'</form>'}
+ else if(A.view==="looks"){var LK=A.look;var L=data.looks||[];
+  h=admTop("",true)+'<form class="a2-in a2-body" data-f="look"><h2>إطلالات مها</h2><p class="a2-note">صور المشهورات وهن لابسات قطعك. تظهر في الصفحة الرئيسية تحت أول الموقع، ولو اخترتي القطعة تقدر الزبونة تضغط على الصورة وتفتح القطعة.</p>'+
+  '<label class="a2-photo'+(LK.preview?" has":"")+'"><input id="a2-lfile" type="file" accept="image/*">'+(LK.preview?'<img alt="" src="'+esc(LK.preview)+'"><span>اضغطي لتغيير الصورة</span>':'<span class="a2-cam">📸</span><b>اختاري صورة الإطلالة</b><span>من الكاميرا أو ألبوم الصور</span>')+'</label>'+
+  '<label class="a2-f"><span>اسم المشهورة (اختياري)</span><input id="a2-lname" value="'+esc(LK.name||"")+'" placeholder="مثال: الإعلامية …"></label>'+
+  '<label class="a2-f"><span>القطعة اللي لابستها (اختياري)</span><select id="a2-lcode"><option value="">بدون</option>'+data.pieces.map(function(p){return '<option value="'+esc(p.code)+'"'+(LK.code===p.code?" selected":"")+'>'+esc(p.code+" · "+p.name)+'</option>'}).join("")+'</select></label>'+
+  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri a2-big" type="submit"'+(A.busy||!LK.img?" disabled":"")+'>'+(A.busy?"جاري الرفع…":"إضافة الإطلالة")+'</button>'+
+  (L.length?'<h2 style="font-size:20px;margin-top:10px">الإطلالات الحالية ('+L.length+')</h2><div class="a2-grid">'+L.map(function(l){return '<div class="a2-bi"><img alt="" src="'+esc(driveImg(l.img))+'"><button type="button" class="a2-x'+(A.lookDel===l.id?" armed":"")+'" data-a="ldel" data-code="'+esc(l.id)+'" aria-label="حذف">'+(A.lookDel===l.id?"✓":"×")+'</button><span>'+esc(l.name||l.code||"إطلالة")+(A.lookDel===l.id?" · اضغطي ✓ للحذف":"")+'</span></div>'}).join("")+'</div>':'')+'</form>'}
  else if(A.view==="aikey"){
   h=admTop("",true)+'<form class="a2-in a2-body" data-f="aikey"><h2>تفعيل التسمية التلقائية</h2><p class="a2-note">مرة وحدة فقط، ومجانية:</p><ol class="a2-steps"><li>افتحي <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">صفحة مفاتيح Google AI Studio</a> بنفس حساب Google حقك.</li><li>اضغطي «Create API key» (إنشاء مفتاح)، ثم انسخي المفتاح.</li><li>ارجعي هنا والصقيه في الخانة واضغطي «تفعيل».</li></ol>'+
   '<label class="a2-f"><span>المفتاح</span><input id="a2-key" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>'+
@@ -746,6 +772,9 @@ function admClick(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.get
   case "edit":A.edit=JSON.parse(JSON.stringify(findPiece(code)||{}));A.lastAuto="";A.naming=false;A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
   case "bulk":A.err="";A.bulk={cat:(data.categories[0]||{}).name||"",price:"",isNew:true,items:[],running:false,done:false,n:0};A.view="bulk";drawAdmin();A.el.scrollTop=0;break;
   case "bdrop":if(A.bulk&&!A.bulk.running){A.bulk.items.splice(+code,1);drawAdmin()}break;
+  case "looks":A.err="";A.look={};A.lookDel="";A.view="looks";drawAdmin();A.el.scrollTop=0;break;
+  case "ldel":if(A.lookDel!==code){A.lookDel=code;drawAdmin();break}A.lookDel="";A.busy=true;
+   api({action:"deleteLook",pin:A.pin,id:code}).then(function(j){A.busy=false;if(j&&j.ok){data.looks=(data.looks||[]).filter(function(l){return l.id!==code});toast("تم حذف الإطلالة");renderStore()}else toast(errText(j&&j.error));drawAdmin()}).catch(function(){A.busy=false;toast(errText());drawAdmin()});break;
   case "aikey":A.err="";A.view="aikey";drawAdmin();break;
   case "pinchg":A.err="";A.view="pin";drawAdmin();break;
   case "quick":var d=A.dirty[code];if(!d)break;t.disabled=true;t.textContent="جاري الحفظ…";
@@ -761,6 +790,7 @@ function admChange(e){var t=e.target;
  if(t.id==="a2-cat"){A.cat=t.value;drawAdmin();return}
  if(t.id==="a2-pcat"){toggleNewCat(t);return}
  if(t.getAttribute("data-q")){admInput(e);return}
+ if(t.id==="a2-lfile"&&t.files&&t.files[0]){A.look.name=val("a2-lname");A.look.code=val("a2-lcode");t.closest(".a2-photo").classList.add("busy");compress(t.files[0],1400,.85).then(function(r){A.look.img=r.canvas.toDataURL("image/jpeg",.84);A.look.preview=A.look.img;A.err="";drawAdmin()}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()});return}
  if(t.id==="a2-bcat"){A.bulk.cat=t.value;return}
  if(t.id==="a2-bnew"){A.bulk.isNew=t.checked;return}
  if(t.id==="a2-bfiles"&&t.files&&t.files.length){var fs=[].slice.call(t.files);A.bulk.price=val("a2-bprice");t.closest(".a2-photo").classList.add("busy");
@@ -781,6 +811,8 @@ function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
   A.busy=true;drawAdmin();
   var body=kind==="login"?{action:"check",pin:pin}:kind==="setup"?{action:"setup",pin:pin,token:setupToken()}:{action:"changePin",pin:A.pin,newPin:pin};
   api(body).then(function(j){A.busy=false;if(!j.ok){if(j.error==="pin_exists"){history.replaceState(null,"",location.pathname+"#admin");A.view="login"}A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin();aiStatus()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+ if(kind==="look"){var LK=A.look;if(!LK.img){A.err="اختاري صورة أول.";drawAdmin();return}LK.name=val("a2-lname");LK.code=val("a2-lcode");A.busy=true;drawAdmin();
+  api({action:"addLook",pin:A.pin,look:{name:LK.name,code:LK.code},image:LK.img}).then(function(j){A.busy=false;if(!j||!j.ok){A.err=errText(j&&j.error);drawAdmin();return}A.look={};toast("تمت إضافة الإطلالة للموقع ✨");drawAdmin();refreshData()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
  if(kind==="aikey"){var key=val("a2-key").trim();if(!key){A.err="الصقي المفتاح أول.";drawAdmin();return}A.busy=true;drawAdmin();
   api({action:"setAiKey",pin:A.pin,key:key}).then(function(j){A.busy=false;if(!j.ok){A.err=j.error==="bad_key"?"المفتاح ما اشتغل. تأكدي إنك نسختيه كامل وجربي مرة ثانية.":errText(j.error);drawAdmin();return}A.ai=true;toast("تم تفعيل التسمية التلقائية ✨");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
  if(kind==="bulk"){var B=A.bulk;if(B.running)return;B.price=val("a2-bprice");B.cat=val("a2-bcat");var todo=B.items.filter(function(it){return it.st==="wait"||it.st==="err"});if(!todo.length)return;B.running=true;B.n=0;A.err="";drawAdmin();
