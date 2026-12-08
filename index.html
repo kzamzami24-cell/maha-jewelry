@@ -96,8 +96,16 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .a2-bulkgo{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 8px 24px rgba(40,10,25,.35)}
 .a2-bi span{font-size:11.5px}
 .a2-x.armed{background:var(--danger)}
-.looks{padding-block:6px 4px}
-.looks .sec-h{margin-top:34px}
+.looks{margin-top:38px;padding:44px 0 38px;background:radial-gradient(120% 90% at 50% 0%,#7A3A5C 0%,var(--plum) 45%,var(--plum-deep) 100%);color:var(--on-plum);position:relative;overflow:hidden}
+.looks::before,.looks::after{content:"";position:absolute;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--rose-soft),transparent);opacity:.7}
+.looks::before{top:10px}.looks::after{bottom:10px}
+.looks-h{text-align:center;margin:0 auto 24px;max-width:620px}
+.looks-eye{display:inline-block;color:var(--rose-soft);font-size:13px;letter-spacing:.08em;margin-bottom:6px}
+.looks-h h2{font-family:var(--f-display);font-size:clamp(28px,4.2vw,44px);font-weight:600;margin:0;line-height:1.3;color:var(--rose-soft)}
+.looks-h p{margin:6px 0 0;opacity:.85;font-size:15px}
+.looks-row{justify-content:safe center}
+.look.look-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:color-mix(in srgb,var(--on-plum) 8%,transparent);border:1px solid color-mix(in srgb,var(--rose-soft) 45%,transparent);box-shadow:none;color:var(--rose-soft)}
+.look-ph span{font-size:28px}.look-ph b{font-family:var(--f-display);font-size:18px;font-weight:600}
 .looks-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,26%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 @media (max-width:640px){.looks-row{grid-auto-columns:68%}}
 .look{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--tile);scroll-snap-align:start;aspect-ratio:3/4;box-shadow:0 10px 30px -12px rgba(67,24,47,.45)}
@@ -108,6 +116,8 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .look figcaption b{font-family:var(--f-display);font-size:18px;font-weight:600}
 .look figcaption span{font-size:12.5px;color:var(--rose)}
 .look:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.looks-soon{grid-auto-columns:minmax(170px,20%)}
+@media (max-width:640px){.looks-soon{grid-auto-columns:44%}}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -427,7 +437,7 @@ function renderStore(){
  var ig=safeLink(s.instagram),tt=safeLink(s.tiktok),fb=safeLink(s.facebook),lt=safeLink(s.linktree),map=safeLink(s.mapUrl);
  var h='';
  h+='<header class="top"><div class="wrap"><a class="brand" href="#top">'+(safeImg(s.logo)?'<img alt="" src="'+esc(safeImg(s.logo))+'">':"")+'<div><b>'+esc(s.name||"")+'</b><small>'+esc(s.tagline||"")+'</small></div></a>'+
-   '<nav class="nav" aria-label="الأقسام"><a href="#pieces">القطع</a><a href="#visit">البوتيك</a></nav>'+
+   '<nav class="nav" aria-label="الأقسام"><a href="#pieces">القطع</a><a href="#looks">المشاهير</a><a href="#visit">البوتيك</a></nav>'+
    '<a class="wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<span>تواصلي معنا</span></a></div></header>';
  if(s.demo)h+='<div class="demo">نسخة تجريبية: الأسعار المعروضة للتجربة فقط وستُحدَّث قريبًا.</div>';
  h+='<section class="hero" id="top"><div class="wrap"><div>'+
@@ -673,8 +683,10 @@ function applySheet(rows){
   pieces.push({id:code||("row"+k),code:code,name:name||code,cat:cid||"",price:num(g("price")),oldPrice:num(g("old")),status:/نفد/.test(s)?"sold":/طلب/.test(s)?"order":"ok",isNew:yes(g("isNew")),stone:g("stone"),metal:g("metal"),desc:g("desc"),img:driveImg(g("img")),hidden:yes(g("hidden"))})});
  data.pieces=pieces;data.updated=null
 }
-function looksHtml(){var L=(data.looks||[]).filter(function(l){return l&&l.img});if(!L.length)return "";
- return '<section class="looks" id="looks"><div class="wrap"><div class="sec-h"><div><h2>مشاهير تألقوا بمجوهراتنا</h2><p>وجوه معروفة اختارت قطعنا</p></div></div><div class="looks-row" role="list">'+L.map(function(l){var p=l.code?data.pieces.find(function(x){return x.code===l.code&&!x.hidden}):null;
+function looksHtml(){var L=(data.looks||[]).filter(function(l){return l&&l.img});
+ var head='<section class="looks" id="looks"><div class="wrap"><div class="looks-h"><span class="looks-eye">✦ إطلالات مميزة ✦</span><h2>مشاهير تألقوا بمجوهراتنا</h2><p>وجوه معروفة اختارت قطعنا لإطلالاتها</p></div>';
+ if(!L.length)return head+'<div class="looks-row looks-soon" aria-hidden="true">'+[1,2,3].map(function(){return '<div class="look look-ph"><span>✦</span><b>قريبًا</b></div>'}).join("")+'</div></div></section>';
+ return head+'<div class="looks-row" role="list">'+L.map(function(l){var p=l.code?data.pieces.find(function(x){return x.code===l.code&&!x.hidden}):null;
   return '<figure class="look" role="listitem"'+(p?' data-look="'+esc(p.code)+'" tabindex="0"':'')+'><img loading="lazy" alt="'+esc(l.name||"مشهورة تتألق بقطعة من مجوهرات مها")+'" src="'+esc(driveImg(l.img))+'"><figcaption>'+(l.name?'<b>'+esc(l.name)+'</b>':'')+(p?'<span>'+esc(p.name)+' · شوفي القطعة ‹</span>':'')+'</figcaption></figure>'}).join("")+'</div></div></section>'}
 document.addEventListener("click",function(e){var f=e.target.closest&&e.target.closest("[data-look]");if(!f)return;var p=data.pieces.find(function(x){return x.code===f.getAttribute("data-look")});if(p){S.open=p.id;renderStore()}});
 document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var f=e.target.closest&&e.target.closest("[data-look]");if(f)f.click()});
