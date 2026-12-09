@@ -124,6 +124,8 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .looks-bride .looks-h h2{color:var(--plum,#612A48)}
 .looks-bride .looks-h p{color:#5C4630;opacity:1}
 .looks-bride .look.look-ph{background:rgba(255,255,255,.45);border-color:rgba(176,141,87,.55);color:#9A7646}
+.a2-li .a2-lin{width:100%;box-sizing:border-box;border:0;border-top:1px solid var(--line);padding:8px;font:inherit;font-size:13px;background:var(--surface,#fff);color:inherit}
+.a2-li .a2-ok{position:absolute;top:6px;bottom:auto;inset-inline-end:auto;padding:0;inset-inline-start:6px;background:var(--ok);color:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -689,6 +691,8 @@ function applySheet(rows){
   pieces.push({id:code||("row"+k),code:code,name:name||code,cat:cid||"",price:num(g("price")),oldPrice:num(g("old")),status:/نفد/.test(s)?"sold":/طلب/.test(s)?"order":"ok",isNew:yes(g("isNew")),stone:g("stone"),metal:g("metal"),desc:g("desc"),img:driveImg(g("img")),hidden:yes(g("hidden"))})});
  data.pieces=pieces;data.updated=null
 }
+function lookSync(){if(!A.look)return;var c=document.getElementById("a2-lcode");if(c)A.look.code=c.value;}
+document.addEventListener("input",function(e){var x=e.target;if(x&&x.classList&&x.classList.contains("a2-lin")&&A.look&&A.look.items){var it=A.look.items[+x.getAttribute("data-li")];if(it)it.name=x.value}},true);
 function lookKind(l){return l&&l.kind==="bride"?"bride":"celeb"}
 function looksHtml(kind){kind=kind||"celeb";var B=kind==="bride";var L=(data.looks||[]).filter(function(l){return l&&l.img&&lookKind(l)===kind});
  var head=B?'<section class="looks looks-bride" id="brides"><div class="wrap"><div class="looks-h"><span class="looks-eye">✦ ليلة العمر ✦</span><h2>إطلالات عرائس</h2><p>عرائس اخترن مجوهراتنا ليومهن المميز</p></div>':'<section class="looks" id="looks"><div class="wrap"><div class="looks-h"><span class="looks-eye">✦ إطلالات مميزة ✦</span><h2>اطلالات المشاهير</h2><p>وجوه معروفة اختارت قطعنا لإطلالاتها</p></div>';
@@ -765,12 +769,12 @@ function drawAdmin(){
   (B.items.length?'<div class="a2-grid">'+B.items.map(function(it,i){return '<div class="a2-bi a2-'+it.st+'"><img alt="" src="'+esc(it.thumb)+'">'+(it.st==="wait"&&!busy?'<button type="button" class="a2-x" data-a="bdrop" data-code="'+i+'" aria-label="إزالة">×</button>':'')+'<span>'+(it.st==="wait"?(it.naming?"✨ جاري اختيار الاسم…":it.name?esc(it.name):"جاهزة للرفع"):it.st==="up"?"جاري الرفع…":it.st==="ok"?esc(it.code+" · "+it.name):"ما انرفعت")+'</span></div>'}).join("")+'</div>':'')+
   (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+
   (B.done?'<button class="a2-pri a2-big" type="button" data-a="back">تم، ارجعي لقائمة القطع</button>':'<button class="a2-pri a2-big a2-bulkgo" type="submit"'+(busy||!B.items.length?" disabled":"")+'>'+(busy?"جاري رفع "+B.n+" من "+B.items.length+"…":"رفع "+(B.items.length||"")+" قطع للموقع")+'</button>')+'</form>'}
- else if(A.view==="looks"){var LK=A.look;var BR=A.lookKind==="bride";var L=(data.looks||[]).filter(function(l){return lookKind(l)===(BR?"bride":"celeb")});
+ else if(A.view==="looks"){var LK=A.look;var LI=LK.items||[];var LP=LI.filter(function(it){return it.st!=="ok"});var BR=A.lookKind==="bride";var L=(data.looks||[]).filter(function(l){return lookKind(l)===(BR?"bride":"celeb")});
   h=admTop("",true)+'<form class="a2-in a2-body" data-f="look"><h2>'+(BR?'إطلالات عرائس':'اطلالات المشاهير')+'</h2><p class="a2-note">'+(BR?'صور العرائس اللي لبسن قطعك في زواجهن.':'صور المشهورات اللي استخدمن قطعك.')+' تظهر في الصفحة الرئيسية في قسم خاص، ولو اخترتي القطعة تقدر الزبونة تضغط على الصورة وتفتح القطعة.</p>'+
-  '<label class="a2-photo'+(LK.preview?" has":"")+'"><input id="a2-lfile" type="file" accept="image/*">'+(LK.preview?'<img alt="" src="'+esc(LK.preview)+'"><span>اضغطي لتغيير الصورة</span>':'<span class="a2-cam">📸</span><b>'+(BR?'اختاري صورة العروس':'اختاري صورة المشهورة')+'</b><span>من الكاميرا أو ألبوم الصور</span>')+'</label>'+
-  '<label class="a2-f"><span>'+(BR?'اسم العروس (اختياري)':'اسم المشهورة (اختياري)')+'</span><input id="a2-lname" value="'+esc(LK.name||"")+'" placeholder="'+(BR?'مثال: العروس …':'مثال: الإعلامية …')+'"></label>'+
-  '<label class="a2-f"><span>'+(BR?'القطعة اللي لبستها (اختياري)':'القطعة اللي استخدمتها (اختياري)')+'</span><select id="a2-lcode"><option value="">بدون</option>'+data.pieces.map(function(p){return '<option value="'+esc(p.code)+'"'+(LK.code===p.code?" selected":"")+'>'+esc(p.code+" · "+p.name)+'</option>'}).join("")+'</select></label>'+
-  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri a2-big" type="submit"'+(A.busy||!LK.img?" disabled":"")+'>'+(A.busy?"جاري الرفع…":"إضافة الصورة")+'</button>'+
+  '<label class="a2-photo"><input id="a2-lfile" type="file" accept="image/*" multiple><span class="a2-cam">📸</span><b>'+(LI.length?'إضافة صور أخرى':(BR?'اختاري صور العرائس':'اختاري صور المشاهير'))+'</b><span>تقدرين تختارين عدة صور مرة وحدة</span></label>'+
+  (LI.length?'<div class="a2-grid">'+LI.map(function(it,i){return '<div class="a2-bi a2-li"><img alt="" src="'+esc(it.img)+'">'+(it.st==="ok"?'<span class="a2-ok">✓</span>':'<button type="button" class="a2-x" data-a="lrm" data-code="'+i+'" aria-label="إزالة">×</button>')+'<input class="a2-lin" data-li="'+i+'" value="'+esc(it.name||"")+'" placeholder="'+(BR?'اسم العروس (اختياري)':'اسم المشهورة (اختياري)')+'"'+(it.st==="ok"?" disabled":"")+'></div>'}).join("")+'</div>':'')+
+  '<label class="a2-f"><span>'+(BR?'القطعة اللي لبسنها (اختياري، لكل الصور)':'القطعة اللي استخدمنها (اختياري، لكل الصور)')+'</span><select id="a2-lcode"><option value="">بدون</option>'+data.pieces.map(function(p){return '<option value="'+esc(p.code)+'"'+(LK.code===p.code?" selected":"")+'>'+esc(p.code+" · "+p.name)+'</option>'}).join("")+'</select></label>'+
+  (A.err?'<p class="a2-err" role="alert">'+esc(A.err)+'</p>':"")+'<button class="a2-pri a2-big a2-bulkgo" type="submit"'+(A.busy||!LP.length?" disabled":"")+'>'+(A.busy?"جاري رفع "+LK.n+" من "+LK.total+"…":(LP.length>1?"إضافة "+LP.length+" صور للموقع":"إضافة الصورة للموقع"))+'</button>'+
   (L.length?'<h2 style="font-size:20px;margin-top:10px">الصور الحالية ('+L.length+')</h2><div class="a2-grid">'+L.map(function(l){return '<div class="a2-bi"><img alt="" src="'+esc(driveImg(l.img))+'"><button type="button" class="a2-x'+(A.lookDel===l.id?" armed":"")+'" data-a="ldel" data-code="'+esc(l.id)+'" aria-label="حذف">'+(A.lookDel===l.id?"✓":"×")+'</button><span>'+esc(l.name||l.code||"إطلالة")+(A.lookDel===l.id?" · اضغطي ✓ للحذف":"")+'</span></div>'}).join("")+'</div>':'')+'</form>'}
  else if(A.view==="aikey"){
   h=admTop("",true)+'<form class="a2-in a2-body" data-f="aikey"><h2>تفعيل التسمية التلقائية</h2><p class="a2-note">مرة وحدة فقط، ومجانية:</p><ol class="a2-steps"><li>افتحي <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">صفحة مفاتيح Google AI Studio</a> بنفس حساب Google حقك.</li><li>اضغطي «Create API key» (إنشاء مفتاح)، ثم انسخي المفتاح.</li><li>ارجعي هنا والصقيه في الخانة واضغطي «تفعيل».</li></ol>'+
@@ -791,6 +795,7 @@ function admClick(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.get
   case "edit":A.edit=JSON.parse(JSON.stringify(findPiece(code)||{}));A.lastAuto="";A.naming=false;A.img=null;A.imgPreview="";A.err="";A.view="form";drawAdmin();A.el.scrollTop=0;break;
   case "bulk":A.err="";A.bulk={cat:(data.categories[0]||{}).name||"",price:"",isNew:true,items:[],running:false,done:false,n:0};A.view="bulk";drawAdmin();A.el.scrollTop=0;break;
   case "bdrop":if(A.bulk&&!A.bulk.running){A.bulk.items.splice(+code,1);drawAdmin()}break;
+  case "lrm":lookSync();A.look.items.splice(+code,1);drawAdmin();break;
   case "looks":A.err="";A.look={};A.lookDel="";A.lookKind=code==="bride"?"bride":"celeb";A.view="looks";drawAdmin();A.el.scrollTop=0;break;
   case "ldel":if(A.lookDel!==code){A.lookDel=code;drawAdmin();break}A.lookDel="";A.busy=true;
    api({action:"deleteLook",pin:A.pin,id:code}).then(function(j){A.busy=false;if(j&&j.ok){data.looks=(data.looks||[]).filter(function(l){return l.id!==code});toast("تم حذف الصورة");renderStore()}else toast(errText(j&&j.error));drawAdmin()}).catch(function(){A.busy=false;toast(errText());drawAdmin()});break;
@@ -809,7 +814,8 @@ function admChange(e){var t=e.target;
  if(t.id==="a2-cat"){A.cat=t.value;drawAdmin();return}
  if(t.id==="a2-pcat"){toggleNewCat(t);return}
  if(t.getAttribute("data-q")){admInput(e);return}
- if(t.id==="a2-lfile"&&t.files&&t.files[0]){A.look.name=val("a2-lname");A.look.code=val("a2-lcode");t.closest(".a2-photo").classList.add("busy");compress(t.files[0],1400,.85).then(function(r){A.look.img=r.canvas.toDataURL("image/jpeg",.84);A.look.preview=A.look.img;A.err="";drawAdmin()}).catch(function(){A.err="ما قدرت أقرأ الصورة. جربي صورة ثانية.";drawAdmin()});return}
+ if(t.id==="a2-lfile"&&t.files&&t.files.length){lookSync();var fs=[].slice.call(t.files,0,30);t.closest(".a2-photo").classList.add("busy");A.look.items=(A.look.items||[]).filter(function(it){return it.st!=="ok"});
+  fs.reduce(function(pr,f){return pr.then(function(){return compress(f,1400,.85).then(function(r){A.look.items.push({img:r.canvas.toDataURL("image/jpeg",.84),name:""})}).catch(function(){A.err="بعض الصور ما قدرت أقرأها."})})},Promise.resolve()).then(function(){lookSync();drawAdmin()});return}
  if(t.id==="a2-bcat"){A.bulk.cat=t.value;return}
  if(t.id==="a2-bnew"){A.bulk.isNew=t.checked;return}
  if(t.id==="a2-bfiles"&&t.files&&t.files.length){var fs=[].slice.call(t.files);A.bulk.price=val("a2-bprice");t.closest(".a2-photo").classList.add("busy");
@@ -830,8 +836,10 @@ function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
   A.busy=true;drawAdmin();
   var body=kind==="login"?{action:"check",pin:pin}:kind==="setup"?{action:"setup",pin:pin,token:setupToken()}:{action:"changePin",pin:A.pin,newPin:pin};
   api(body).then(function(j){A.busy=false;if(!j.ok){if(j.error==="pin_exists"){history.replaceState(null,"",location.pathname+"#admin");A.view="login"}A.err=errText(j.error);drawAdmin();return}A.pin=pin;lsSet("mj-pin",pin);if(kind==="setup")history.replaceState(null,"",location.pathname+"#admin");if(kind==="pin")toast("تم تغيير الرقم السري");A.view="list";drawAdmin();aiStatus()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
- if(kind==="look"){var LK=A.look;if(!LK.img){A.err="اختاري صورة أول.";drawAdmin();return}LK.name=val("a2-lname");LK.code=val("a2-lcode");A.busy=true;drawAdmin();
-  api({action:"addLook",pin:A.pin,look:{name:LK.name,code:LK.code,kind:A.lookKind==="bride"?"bride":"celeb"},image:LK.img}).then(function(j){A.busy=false;if(!j||!j.ok){A.err=errText(j&&j.error);drawAdmin();return}A.look={};toast("تمت إضافة الصورة للموقع ✨");drawAdmin();refreshData()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
+ if(kind==="look"){lookSync();var LK=A.look;var todo=(LK.items||[]).filter(function(it){return it.st!=="ok"});if(!todo.length){A.err="اختاري صور أول.";drawAdmin();return}
+  LK.code=val("a2-lcode");A.busy=true;A.err="";LK.n=0;LK.total=todo.length;var fails=0;drawAdmin();
+  todo.reduce(function(pr,it){return pr.then(function(){LK.n++;drawAdmin();return api({action:"addLook",pin:A.pin,look:{name:it.name||"",code:LK.code,kind:A.lookKind==="bride"?"bride":"celeb"},image:it.img}).then(function(j){if(j&&j.ok)it.st="ok";else{fails++;A.err=errText(j&&j.error)}}).catch(function(){fails++;A.err=errText()})})},Promise.resolve()).then(function(){A.busy=false;var ok=todo.length-fails;
+   LK.items=LK.items.filter(function(it){return it.st!=="ok"});if(!fails){A.err="";toast(ok>1?"تمت إضافة "+ok+" صور للموقع ✨":"تمت إضافة الصورة للموقع ✨")}else if(ok)toast("تمت إضافة "+ok+"، وباقي "+fails+" ما انرفعت. اضغطي إضافة مرة ثانية.");drawAdmin();refreshData()});return}
  if(kind==="aikey"){var key=val("a2-key").trim();if(!key){A.err="الصقي المفتاح أول.";drawAdmin();return}A.busy=true;drawAdmin();
   api({action:"setAiKey",pin:A.pin,key:key}).then(function(j){A.busy=false;if(!j.ok){A.err=j.error==="bad_key"?"المفتاح ما اشتغل. تأكدي إنك نسختيه كامل وجربي مرة ثانية.":errText(j.error);drawAdmin();return}A.ai=true;toast("تم تفعيل التسمية التلقائية ✨");A.view="list";drawAdmin()}).catch(function(){A.busy=false;A.err=errText();drawAdmin()});return}
  if(kind==="bulk"){var B=A.bulk;if(B.running)return;B.price=val("a2-bprice");B.cat=val("a2-bcat");var todo=B.items.filter(function(it){return it.st==="wait"||it.st==="err"});if(!todo.length)return;B.running=true;B.n=0;A.err="";drawAdmin();
