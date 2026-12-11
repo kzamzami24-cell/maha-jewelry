@@ -166,6 +166,68 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .vsoc .socials{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vsoc .soc{justify-content:center}
 @media (max-width:640px){.vper b{font-size:14.5px}}
+/* ===== mobile home ===== */
+.mhome,.mtabs{display:none}
+@media (max-width:760px){
+ .mhome{display:block}
+ .hero,.promise{display:none}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .mh-top{position:relative;overflow:hidden;text-align:center;padding:30px 0 22px;color:var(--on-plum);background:radial-gradient(130% 90% at 50% 0%,#8A4468 0%,var(--plum) 42%,var(--plum-deep) 100%)}
+ .mh-glow{position:absolute;inset:-40% -20% auto;height:120%;background:conic-gradient(from 200deg at 50% 40%,transparent,rgba(231,169,159,.28),transparent 30%);animation:mhspin 14s linear infinite;pointer-events:none}
+ @keyframes mhspin{to{transform:rotate(360deg)}}
+ .mh-logo{position:relative;width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid var(--rose-soft);box-shadow:0 0 0 6px rgba(231,169,159,.12),0 14px 34px -10px rgba(0,0,0,.6);animation:mhpop .9s cubic-bezier(.2,1.4,.4,1) both}
+ @keyframes mhpop{from{transform:scale(.6);opacity:0}}
+ .mh-title{position:relative;font-family:var(--f-display);font-size:34px;font-weight:600;margin:12px 0 0;color:var(--rose-soft);background:linear-gradient(100deg,var(--rose-soft) 30%,#fff3ee 48%,var(--rose-soft) 66%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:mhshine 4.5s ease-in-out infinite}
+ @keyframes mhshine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+ .mh-tag{position:relative;margin:2px 0 6px;font-size:13px;letter-spacing:.06em;opacity:.85}
+ .mh-lead{position:relative;margin:0 auto 18px;max-width:30ch;font-size:14.5px;opacity:.9;line-height:1.7}
+ .mh-marq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+ .mh-track{display:flex;gap:10px;width:max-content;animation:mhmarq 40s linear infinite}
+ .mh-track img{width:108px;height:136px;object-fit:cover;border-radius:16px;border:1px solid rgba(231,169,159,.35);box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
+ @keyframes mhmarq{to{transform:translateX(50%)}}
+ .mh-bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;margin-top:-6px;background:var(--bg)}
+ .mt{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;padding:14px;background:var(--plum);box-shadow:0 14px 30px -18px rgba(67,24,47,.7);isolation:isolate;transition:transform .2s}
+ .mt:active{transform:scale(.97)}
+ .mt .mt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ .mt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(25,6,16,.85))}
+ .mt-txt small{display:block;font-size:11.5px;opacity:.85}
+ .mt-txt b{display:block;font-family:var(--f-display);font-size:19px;font-weight:600;line-height:1.3}
+ .mt-txt span{display:block;font-size:12px;opacity:.85;margin-top:2px}
+ .mt-pieces{grid-column:1/-1;min-height:178px;flex-direction:row;align-items:flex-end;gap:12px;background:radial-gradient(120% 120% at 100% 0%,#7A3A5C,var(--plum-deep))}
+ .mt-pieces::after{display:none}
+ .mt-pics{position:absolute;top:14px;inset-inline-end:14px;display:flex}
+ .mt-pics img{width:74px;height:96px;object-fit:cover;border-radius:14px;border:2px solid var(--plum-deep);box-shadow:0 8px 18px -8px rgba(0,0,0,.7)}
+ .mt-pics img+img{margin-inline-start:-22px;transform:translateY(14px) rotate(-4deg)}
+ .mt-pics img:first-child{transform:rotate(4deg)}
+ .mt-pieces .mt-txt b{font-size:23px;color:var(--rose-soft)}
+ .mt-go{position:absolute;bottom:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;background:var(--rose-soft);color:var(--plum-deep);display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700}
+ .mt-celeb{min-height:210px}
+ .mt-bride{min-height:210px;background:linear-gradient(160deg,#FBF4EC,#E2D2BA);color:#3F2A0E}
+ .mt-bride:has(.mt-bg){color:#fff}
+ .mt-bride:not(:has(.mt-bg))::after{display:none}
+ .mt-ring{position:absolute;top:18px;inset-inline-end:16px;font-size:40px}
+ .mt-wa{min-height:118px;background:linear-gradient(150deg,#1FA855,#0E7A3C)}
+ .mt-wa::after{display:none}
+ .mt-wa svg{width:30px;height:30px;position:absolute;top:14px;inset-inline-end:14px}
+ .mt-shop{min-height:118px}
+ .mt-open{display:inline-block;font-style:normal;font-size:11px;background:#1FA855;color:#fff;border-radius:999px;padding:2px 9px;margin-bottom:4px}
+ .mt-open::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-inline-end:5px;vertical-align:middle;animation:mhblink 1.4s infinite}
+ .mt-open.off{background:#8A6B79}.mt-open.off::before{animation:none;opacity:.6}
+ @keyframes mhblink{50%{opacity:.2}}
+ .mh-cats-h{padding:6px 16px 8px;font-family:var(--f-display);font-size:19px;font-weight:600}
+ .mh-cats{display:flex;gap:12px;overflow-x:auto;padding:0 16px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .mh-cats::-webkit-scrollbar{display:none}
+ .mc{flex:none;width:78px;text-align:center;text-decoration:none;color:inherit;scroll-snap-align:start}
+ .mc img,.mc span{display:block;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;object-fit:cover;border:2px solid var(--rose-soft);padding:2px;background:var(--bg)}
+ .mc b{font-size:12px;font-weight:600;line-height:1.3;display:block}
+ .mtabs{display:flex;position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;justify-content:space-around;align-items:center;background:rgba(46,18,34,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(231,169,159,.25);border-radius:24px;padding:6px 6px;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
+ .mtabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--on-plum);text-decoration:none;font-size:10.5px;opacity:.85;padding:4px 0}
+ .mtabs a svg{width:22px;height:22px}
+ .mtabs .mtabs-wa{flex:none;width:54px;height:54px;margin-top:-26px;border-radius:50%;background:linear-gradient(150deg,#25D366,#0E7A3C);justify-content:center;opacity:1;box-shadow:0 10px 22px -6px rgba(14,122,60,.7);border:3px solid var(--bg)}
+ .mtabs .mtabs-wa svg{width:28px;height:28px;color:#fff}
+ .wa-float,.fab{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.mh-track,.mh-glow,.mh-title{animation:none!important}}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -488,6 +550,7 @@ function renderStore(){
    '<nav class="nav" aria-label="الأقسام"><a href="#pieces">القطع</a><a href="#looks">المشاهير</a><a href="#brides">العرائس</a><a href="#visit">البوتيك</a></nav>'+
    '<a class="wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<span>تواصلي معنا</span></a></div></header>';
  if(s.demo)h+='<div class="demo">نسخة تجريبية: الأسعار المعروضة للتجربة فقط وستُحدَّث قريبًا.</div>';
+ h+=mHome(s,map);
  h+='<section class="hero" id="top"><div class="wrap"><div>'+
    '<span class="eyebrow">'+esc(s.tagline||"")+'</span>'+
    '<h1>'+esc(s.heroTitle||"")+(s.heroAccent?' <em>'+esc(s.heroAccent)+'</em>':"")+'</h1>'+
@@ -508,6 +571,7 @@ function renderStore(){
    '<label class="chk"><input id="avail" type="checkbox"'+(S.avail?" checked":"")+'> المتوفر فقط</label></div>'+
    '<div class="grid" id="grid"></div></main>';
  h+=visitHtml(s,map,ig,tt,fb,lt);
+ h+=mTabs();
  h+='<footer class="wrap foot"><span>© '+esc(s.name||"")+' · '+esc(s.tagline||"")+'</span><span>الأسعار بـ'+esc(cur())+'</span><a class="foot-admin" href="#admin">إدارة المتجر</a></footer>';
  if(S.open)h+=modalHTML();
  if(S.canEdit&&!S.admin)h+='<button class="fab" data-act="admin">'+IC.tag+' إدارة القطع والأسعار</button>';
@@ -741,6 +805,26 @@ function visitHtml(s,map,ig,tt,fb,lt){
    (ig?'<a class="soc" target="_blank" rel="noopener" href="'+esc(ig)+'">'+IC.ig+'إنستقرام</a>':"")+(tt?'<a class="soc" target="_blank" rel="noopener" href="'+esc(tt)+'">'+IC.tt+'تيك توك</a>':"")+
    (fb?'<a class="soc" target="_blank" rel="noopener" href="'+esc(fb)+'">'+IC.fb+'فيسبوك</a>':"")+(lt?'<a class="soc" target="_blank" rel="noopener" href="'+esc(lt)+'">'+IC.link+'كل الحسابات</a>':"")+'</div></article></div>';
  return h+'</div></section>'}
+function openNow(){try{var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).split(":");var m=+f[0]*60+ +f[1];return (m>=660&&m<900)||(m>=1020&&m<1440)}catch(e){return null}}
+function mHome(s,map){
+ var P=data.pieces.filter(function(p){return !p.hidden&&safeImg(p.img)});var nw=P.filter(function(p){return p.isNew});var feat=nw.concat(P.filter(function(p){return !p.isNew})).slice(0,14);
+ var L=(data.looks||[]).filter(function(l){return l&&l.img});var cel=L.filter(function(l){return lookKind(l)==="celeb"}),bri=L.filter(function(l){return lookKind(l)==="bride"});
+ var on=openNow();var c=counts();
+ var ar=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+ var h='<section class="mhome" id="mhome"><div class="mh-top"><div class="mh-glow"></div>'+(safeImg(s.logo)?'<img class="mh-logo" alt="" src="'+esc(safeImg(s.logo))+'">':'')+
+  '<h1 class="mh-title">'+esc(s.name||"")+'</h1><p class="mh-tag">✦ '+esc(s.tagline||"")+' ✦</p><p class="mh-lead">لمعة الألماس بسعر واضح لكل قطعة، واطلبيها برسالة وحدة.</p>'+
+  (feat.length?'<div class="mh-marq" aria-hidden="true"><div class="mh-track">'+feat.concat(feat).map(function(p){return '<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">'}).join("")+'</div></div>':'')+'</div>';
+ h+='<div class="mh-bento">'+
+  '<a class="mt mt-pieces" href="#pieces"><div class="mt-pics">'+P.slice(0,3).map(function(p){return '<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">'}).join("")+'</div><div class="mt-txt"><small>تصفّحي</small><b>القطع والأسعار</b><span>'+ar(c.all||0)+' قطعة بأسعارها</span></div><i class="mt-go">‹</i></a>'+
+  '<a class="mt mt-celeb" href="#looks">'+(cel[0]?'<img class="mt-bg" alt="" loading="lazy" src="'+esc(driveImg(cel[0].img))+'">':'')+'<div class="mt-txt"><small>✦</small><b>اطلالات المشاهير</b><span>'+(cel.length?ar(cel.length)+' إطلالة':'قريبًا')+'</span></div></a>'+
+  '<a class="mt mt-bride" href="#brides">'+(bri[0]?'<img class="mt-bg" alt="" loading="lazy" src="'+esc(driveImg(bri[0].img))+'">':'<span class="mt-ring">💍</span>')+'<div class="mt-txt"><small>ليلة العمر</small><b>إطلالات عرائس</b><span>'+(bri.length?ar(bri.length)+' عروس':'قريبًا')+'</span></div></a>'+
+  '<a class="mt mt-wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<div class="mt-txt"><b>تواصلي معنا</b><span>رد سريع على واتساب</span></div></a>'+
+  '<a class="mt mt-shop" href="#visit"><img class="mt-bg" alt="" loading="lazy" src="images/boutique-gate.webp"><div class="mt-txt">'+(on===null?'':'<em class="mt-open'+(on?'':' off')+'">'+(on?'مفتوح الآن':'مغلق الآن')+'</em>')+'<b>موقع البوتيك</b><span>جدة · ١١ص–٣م و ٥م–١٢ل</span></div></a>'+
+ '</div>';
+ h+='<div class="mh-cats-h">تسوّقي حسب القسم</div><div class="mh-cats">'+data.categories.filter(function(k){return c[k.id]}).map(function(k){var p=P.find(function(x){return x.cat===k.id});return '<a class="mc" href="#pieces" data-mcat="'+esc(k.id)+'">'+(p?'<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">':'<span></span>')+'<b>'+esc(k.name)+'</b></a>'}).join("")+'</div>';
+ return h+'</section>'}
+function mTabs(){return '<nav class="mtabs" aria-label="تنقل سريع"><a href="#mhome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="#pieces">'+IC.gem+'<span>القطع</span></a><a class="mtabs-wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'</a><a href="#looks">'+IC.spark+'<span>إطلالات</span></a><a href="#visit">'+IC.gmap+'<span>البوتيك</span></a></nav>'}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mcat]");if(!a)return;S.cat=a.getAttribute("data-mcat");renderGrid()});
 function lookSync(){if(!A.look)return;var c=document.getElementById("a2-lcode");if(c)A.look.code=c.value;}
 document.addEventListener("input",function(e){var x=e.target;if(x&&x.classList&&x.classList.contains("a2-lin")&&A.look&&A.look.items){var it=A.look.items[+x.getAttribute("data-li")];if(it)it.name=x.value}},true);
 function lookKind(l){return l&&l.kind==="bride"?"bride":"celeb"}
