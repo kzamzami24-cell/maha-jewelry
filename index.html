@@ -237,6 +237,40 @@ html.adm-open,html.adm-open body{overflow:hidden}
 .mhome .mh-title.en-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:600;letter-spacing:.03em;line-height:1.1}
 .mhome .mh-title.en-name i{-webkit-text-fill-color:currentColor;color:#fff3ee;font-weight:500}
 .mhome .mh-ar{margin:4px 0 0;font-family:var(--f-display);font-size:21px;font-weight:600;color:#fff}
+/* ---- يناسب بشرتك ---- */
+.skin{padding:64px 0 56px;background:radial-gradient(90% 70% at 50% 0%,#FFF6EF,transparent),linear-gradient(180deg,#FBF1EA,#F6E7DC);border-block:1px solid color-mix(in srgb,var(--rose-soft) 40%,transparent)}
+.skin-h{text-align:center;max-width:620px;margin:0 auto 26px}
+.skin-eye{font-size:13px;letter-spacing:.06em;color:var(--plum)}
+.skin-h h2{font-family:var(--f-display);font-size:clamp(28px,4.2vw,44px);font-weight:600;margin:6px 0 6px;line-height:1.3;color:var(--plum-deep)}
+.skin-h p{margin:0;opacity:.8}
+.skin-sw{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap;margin:8px 0 18px}
+.sw{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;font:inherit;color:inherit;padding:4px}
+.sw i{width:clamp(64px,13vw,92px);aspect-ratio:1;border-radius:50%;display:block;box-shadow:inset 0 -6px 14px rgba(0,0,0,.12),0 10px 22px -12px rgba(67,24,47,.6);outline:3px solid transparent;outline-offset:4px;transition:transform .2s,outline-color .2s}
+.sw b{font-family:var(--f-display);font-size:17px;font-weight:600}
+.sw:hover i{transform:translateY(-3px)}
+.sw[aria-checked="true"] i{outline-color:var(--plum);transform:scale(1.06)}
+.sw[aria-checked="true"] b{color:var(--plum)}
+.sw:focus-visible{outline:2px solid var(--plum);border-radius:12px}
+.skin-hint{text-align:center;opacity:.75;margin:6px 0 0}
+.skin-tip{display:flex;gap:14px;align-items:center;max-width:720px;margin:0 auto 18px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 10px 30px -20px rgba(67,24,47,.5);border:1px solid color-mix(in srgb,var(--rose-soft) 40%,transparent)}
+.skin-tip i{flex:none;width:40px;height:40px;border-radius:50%}
+.skin-tip p{margin:0;font-size:14.5px;line-height:1.7}
+.skin-tip b{display:block;font-family:var(--f-display);font-size:16px;color:var(--plum)}
+.skin-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;justify-content:safe center}
+.skin-cats::-webkit-scrollbar{display:none}
+.skin-cats .cat{flex:none}
+.skin-grid{margin-top:8px}
+.skin-why{display:inline-block;font-size:11.5px;color:#2E7D4F;background:#E8F5EC;border-radius:999px;padding:2px 9px;margin-bottom:4px}
+.skin-more{text-align:center;margin-top:22px}
+@media (max-width:760px){.skin{padding:44px 0 40px}.skin-sw{gap:12px}.sw b{font-size:15px}.skin-cats{justify-content:flex-start}}
+@media (max-width:760px){
+ .mt-skin{grid-column:1/-1;min-height:132px;background:linear-gradient(135deg,#FBEFE6,#E9CDB7);color:var(--plum-deep)}
+ .mt-skin::after{display:none}
+ .mt-dots{position:absolute;top:16px;inset-inline-end:16px;display:flex}
+ .mt-dots i{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+ .mt-dots i+i{margin-inline-start:-10px}
+ .mt-skin .mt-go{background:var(--plum);color:#fff}
+}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -556,7 +590,7 @@ function renderStore(){
  var ig=safeLink(s.instagram),tt=safeLink(s.tiktok),fb=safeLink(s.facebook),lt=safeLink(s.linktree),map=safeLink(s.mapUrl);
  var h='';
  h+='<header class="top"><div class="wrap"><a class="brand" href="#top">'+(safeImg(s.logo)?'<img alt="" src="'+esc(safeImg(s.logo))+'">':"")+'<div class="bname"><b class="en-name" lang="en" dir="ltr">Jewelry <i>by</i> Maha</b><small>'+esc(s.name||"")+' · '+esc(s.tagline||"")+'</small></div></a>'+
-   '<nav class="nav" aria-label="الأقسام"><a href="#pieces">القطع</a><a href="#looks">المشاهير</a><a href="#brides">العرائس</a><a href="#visit">البوتيك</a></nav>'+
+   '<nav class="nav" aria-label="الأقسام"><a href="#pieces">القطع</a><a href="#looks">المشاهير</a><a href="#brides">العرائس</a><a href="#skin">يناسب بشرتك</a><a href="#visit">البوتيك</a></nav>'+
    '<a class="wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<span>تواصلي معنا</span></a></div></header>';
  if(s.demo)h+='<div class="demo">نسخة تجريبية: الأسعار المعروضة للتجربة فقط وستُحدَّث قريبًا.</div>';
  h+=mHome(s,map);
@@ -572,7 +606,7 @@ function renderStore(){
    '<div>'+IC.gem+'<p style="margin:0"><b>رقم خاص لكل قطعة</b><span>أرسلي رقم القطعة ونجهّزها لك</span></p></div>'+
    '<div>'+IC.wa+'<p style="margin:0"><b>الطلب برسالة واحدة</b><span>زر واتساب جاهز في صفحة كل قطعة</span></p></div>'+
    '</div></section>';
- h+=looksHtml('celeb')+looksHtml('bride');
+ h+=looksHtml('celeb')+looksHtml('bride')+skinHtml();
  h+='<main class="wrap" id="pieces"><div class="sec-h"><div><h2>القطع والأسعار</h2><p>'+(data.updated?'آخر تحديث للأسعار: '+esc(dateStr(data.updated)):"")+'</p></div><span id="count" class="num" style="color:var(--muted)"></span></div>'+
    '<div class="cats" id="cats" role="toolbar" aria-label="الأقسام"></div>'+
    '<div class="tools"><label class="search">'+IC.search+'<span class="sr">ابحثي</span><input id="q" type="search" placeholder="ابحثي باسم القطعة أو رقمها" value="'+esc(S.q)+'"></label>'+
@@ -827,7 +861,7 @@ function mHome(s,map){
   '<a class="mt mt-pieces" href="#pieces"><div class="mt-pics">'+P.slice(0,3).map(function(p){return '<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">'}).join("")+'</div><div class="mt-txt"><small>تصفّحي</small><b>القطع والأسعار</b><span>'+ar(c.all||0)+' قطعة بأسعارها</span></div><i class="mt-go">‹</i></a>'+
   '<a class="mt mt-celeb" href="#looks">'+(cel[0]?'<img class="mt-bg" alt="" loading="lazy" src="'+esc(driveImg(cel[0].img))+'">':'')+'<div class="mt-txt"><small>✦</small><b>اطلالات المشاهير</b><span>'+(cel.length?ar(cel.length)+' إطلالة':'قريبًا')+'</span></div></a>'+
   '<a class="mt mt-bride" href="#brides">'+(bri[0]?'<img class="mt-bg" alt="" loading="lazy" src="'+esc(driveImg(bri[0].img))+'">':'<span class="mt-ring">💍</span>')+'<div class="mt-txt"><small>ليلة العمر</small><b>إطلالات عرائس</b><span>'+(bri.length?ar(bri.length)+' عروس':'قريبًا')+'</span></div></a>'+
-  '<a class="mt mt-wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<div class="mt-txt"><b>تواصلي معنا</b><span>رد سريع على واتساب</span></div></a>'+
+  (data.skin&&Object.keys(data.skin).length?'<a class="mt mt-skin" href="#skin"><div class="mt-dots">'+SKIN.map(function(x){return '<i style="background:radial-gradient(circle at 35% 30%,'+x.c1+','+x.c2+')"></i>'}).join("")+'</div><div class="mt-txt"><small>خدمة جديدة ✦</small><b>اختاري ما يناسب بشرتك</b><span>قطع مختارة للون بشرتك</span></div><i class="mt-go">‹</i></a>':'')+'<a class="mt mt-wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<div class="mt-txt"><b>تواصلي معنا</b><span>رد سريع على واتساب</span></div></a>'+
   '<a class="mt mt-shop" href="#visit"><img class="mt-bg" alt="" loading="lazy" src="images/boutique-gate.webp"><div class="mt-txt">'+(on===null?'':'<em class="mt-open'+(on?'':' off')+'">'+(on?'مفتوح الآن':'مغلق الآن')+'</em>')+'<b>موقع البوتيك</b><span>جدة · ١١ص–٣م و ٥م–١٢ل</span></div></a>'+
  '</div>';
  h+='<div class="mh-cats-h">تسوّقي حسب القسم</div><div class="mh-cats">'+data.categories.filter(function(k){return c[k.id]}).map(function(k){var p=P.find(function(x){return x.cat===k.id});return '<a class="mc" href="#pieces" data-mcat="'+esc(k.id)+'">'+(p?'<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">':'<span></span>')+'<b>'+esc(k.name)+'</b></a>'}).join("")+'</div>';
@@ -836,6 +870,46 @@ function mTabs(){return '<nav class="mtabs" aria-label="تنقل سريع"><a hr
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mcat]");if(!a)return;S.cat=a.getAttribute("data-mcat");renderGrid()});
 function lookSync(){if(!A.look)return;var c=document.getElementById("a2-lcode");if(c)A.look.code=c.value;}
 document.addEventListener("input",function(e){var x=e.target;if(x&&x.classList&&x.classList.contains("a2-lin")&&A.look&&A.look.items){var it=A.look.items[+x.getAttribute("data-li")];if(it)it.name=x.value}},true);
+/* ---------- يناسب بشرتك ---------- */
+var SKIN=[
+ {id:"بيضاء",c1:"#FBE6D8",c2:"#EDC7B0",tip:"الفضي والذهب الأبيض والوردي يعطون بشرتك إشراقة ناعمة، والأحجار الوردية والفاتحة واللؤلؤ تزيدها رقّة."},
+ {id:"حنطية",c1:"#F0CFAE",c2:"#D9A982",tip:"بشرتك محظوظة! يليق عليها الذهبي والوردي والفضي، واللؤلؤ يعطيها لمسة راقية."},
+ {id:"قمحية",c1:"#D9A577",c2:"#B57F52",tip:"الذهبي والوردي يبرزون دفء بشرتك، واللؤلؤ والأحجار الغنية مثل الأحمر والأخضر تزيدها جمالًا."},
+ {id:"سمراء",c1:"#A9714A",c2:"#6E4429",tip:"الذهبي يتوهّج على بشرتك، والأحجار الملوّنة الجريئة مثل الزمردي والياقوتي تعطيك إطلالة ملكية."}];
+var SK={skin:"",cat:"all",more:false};
+function skinOf(p){var m=data.skin&&data.skin[p.code];return m&&m.t?m.t:null}
+function skinWhy(p,s){var m=(data.skin||{})[p.code]||{},mt=m.m||"",st=(m.s||[]).join(" ");
+ var w=[];if(/ذهبي/.test(mt))w.push("ذهبي");else if(/فضي/.test(mt))w.push("فضي");else if(/وردي/.test(mt))w.push("وردي");else if(/مختلط/.test(mt))w.push("بلونين");
+ if(/pearl/.test(st))w.push("باللؤلؤ");else if(/red|green|blue|purple|multi/.test(st))w.push("بأحجار ملوّنة");else if(/pink|pastel/.test(st))w.push("بأحجار وردية");else if(/clear/.test(st))w.push("بلمعة الألماس");
+ return w.join(" ")}
+function skinHtml(){
+ var tagged=data.pieces.filter(function(p){return !p.hidden&&skinOf(p)});
+ if(!tagged.length)return "";
+ var h='<section class="skin" id="skin"><div class="wrap"><div class="skin-h"><span class="skin-eye">✦ خدمة خاصة من مها ✦</span><h2>اختاري ما يناسب بشرتك</h2><p>اختاري لون بشرتك ونوع القطعة، ونرشّح لك القطع اللي تبرز جمالك</p></div>';
+ h+='<div class="skin-sw" role="radiogroup" aria-label="لون البشرة">'+SKIN.map(function(s){return '<button class="sw" role="radio" aria-checked="'+(SK.skin===s.id)+'" data-skin="'+s.id+'"><i style="background:radial-gradient(circle at 35% 30%,'+s.c1+','+s.c2+')"></i><b>'+s.id+'</b></button>'}).join("")+'</div>';
+ if(!SK.skin)return h+'<p class="skin-hint">اضغطي على لون بشرتك للبدء ✨</p></div></section>';
+ var s=SKIN.find(function(x){return x.id===SK.skin});
+ var mine=tagged.filter(function(p){return skinOf(p).indexOf(SK.skin)>=0});
+ var cc={};mine.forEach(function(p){cc[p.cat]=(cc[p.cat]||0)+1});
+ if(SK.cat!=="all"&&!cc[SK.cat])SK.cat="all";
+ h+='<div class="skin-tip"><i style="background:radial-gradient(circle at 35% 30%,'+s.c1+','+s.c2+')"></i><p><b>نصيحة مها للبشرة ال'+s.id+'</b>'+s.tip+'</p></div>';
+ h+='<div class="skin-cats" role="tablist" aria-label="نوع القطعة"><button class="cat" data-skcat="all" aria-pressed="'+(SK.cat==="all")+'">الكل <i class="num">'+mine.length+'</i></button>'+data.categories.filter(function(k){return cc[k.id]}).map(function(k){return '<button class="cat" data-skcat="'+esc(k.id)+'" aria-pressed="'+(SK.cat===k.id)+'">'+esc(k.name)+' <i class="num">'+cc[k.id]+'</i></button>'}).join("")+'</div>';
+ var list=mine.filter(function(p){return SK.cat==="all"||p.cat===SK.cat});
+ var N=SK.more?list.length:8;
+ h+='<div class="grid skin-grid">'+list.slice(0,N).map(function(p){var w=skinWhy(p,SK.skin);return cardHTML(p).replace('<div class="meta">','<div class="meta">'+(w?'<span class="skin-why">✓ '+esc(w)+'</span>':''))}).join("")+'</div>';
+ if(list.length>N)h+='<div class="skin-more"><button class="btn" data-skmore="1">عرض كل القطع المناسبة ('+list.length+')</button></div>';
+ if(!list.length)h+='<p class="skin-hint">ما عندنا قطع في هذا القسم حاليًا، جربي «الكل».</p>';
+ return h+'</div></section>'}
+function skinRedraw(scroll){var el=document.getElementById("skin");if(!el)return;var y=el.getBoundingClientRect().top;el.outerHTML=skinHtml();if(scroll){var n=document.getElementById("skin");if(n)window.scrollBy(0,n.getBoundingClientRect().top-y)}}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-skin],[data-skcat],[data-skmore]");if(!t)return;
+ if(t.hasAttribute("data-skin")){SK.skin=t.getAttribute("data-skin");SK.cat="all";SK.more=false}
+ else if(t.hasAttribute("data-skcat")){SK.cat=t.getAttribute("data-skcat");SK.more=false}
+ else SK.more=true;
+ skinRedraw(true)});
+/* تحليل تلقائي للقطع الجديدة (يشتغل في الخلفية عند فتح صفحة الإدارة وبعد الإضافة) */
+var skinRun=false;
+function skinTick(n){if(skinRun||!A.pin)return;skinRun=true;n=n||0;
+ api({action:"skinScan",pin:A.pin}).then(function(j){skinRun=false;if(j&&j.ok&&j.remaining>0&&j.tagged>0&&n<60)setTimeout(function(){skinTick(n+1)},1500)}).catch(function(){skinRun=false})}
 function lookKind(l){return l&&l.kind==="bride"?"bride":"celeb"}
 function looksHtml(kind){kind=kind||"celeb";var B=kind==="bride";var L=(data.looks||[]).filter(function(l){return l&&l.img&&lookKind(l)===kind});
  var head=B?'<section class="looks looks-bride" id="brides"><div class="wrap"><div class="looks-h"><span class="looks-eye">✦ ليلة العمر ✦</span><h2>إطلالات عرائس</h2><p>عرائس اخترن مجوهراتنا ليومهن المميز</p></div>':'<section class="looks" id="looks"><div class="wrap"><div class="looks-h"><span class="looks-eye">✦ إطلالات مميزة ✦</span><h2>اطلالات المشاهير</h2><p>وجوه معروفة اختارت قطعنا لإطلالاتها</p></div>';
@@ -848,7 +922,7 @@ function loadSheet(){
  var api=String(data.settings.apiUrl||"");
  function csv(){var u=data.settings.sheetCsv;if(!u||!/^https:\/\/docs\.google\.com\//.test(u))return;
  fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){applySheet(parseCSV(txt));renderStore();openFromHash()}).catch(function(){})}
- if(/^https:\/\/script\.google\.com\//.test(api)){fetch(api+(api.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.rows)throw 0;data.looks=j.looks||[];applySheet(j.rows);renderStore();openFromHash()}).catch(csv)}else csv();
+ if(/^https:\/\/script\.google\.com\//.test(api)){fetch(api+(api.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.rows)throw 0;data.looks=j.looks||[];data.skin=j.skin||{};applySheet(j.rows);renderStore();openFromHash()}).catch(csv)}else csv();
 }
 
 /* ---------- standalone owner admin (Google Apps Script backend) ---------- */
@@ -859,7 +933,7 @@ function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}c
 function api(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"}).then(function(r){return r.json()})}
 function apiList(){return fetch(API+(API.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store",redirect:"follow"}).then(function(r){return r.json()})}
 function errText(e){return({bad_pin:"الرقم السري غير صحيح.",locked:"محاولات كثيرة خاطئة. انتظري ربع ساعة وجربي مرة ثانية.",no_pin:"ما تم اختيار رقم سري بعد. افتحي رابط التفعيل اللي وصلك.",pin_format:"الرقم السري لازم يكون من 4 إلى 8 أرقام.",pin_exists:"الرقم السري مختار من قبل. اكتبيه هنا للدخول.",bad_token:"رابط التفعيل غير صحيح.",name_required:"اكتبي اسم القطعة.",not_found:"ما لقيت القطعة، يمكن انحذفت. حدّثي الصفحة.",server:"صار خطأ في الحفظ. جربي مرة ثانية."})[e]||"تعذّر الاتصال. تأكدي من الإنترنت وجربي مرة ثانية."}
-function refreshData(){if(!API)return Promise.resolve();return apiList().then(function(j){if(j&&j.rows){data.looks=j.looks||[];applySheet(j.rows);renderStore();if(A.el)drawAdmin()}}).catch(function(){})}
+function refreshData(){if(!API)return Promise.resolve();return apiList().then(function(j){if(j&&j.rows){data.looks=j.looks||[];data.skin=j.skin||{};applySheet(j.rows);renderStore();if(A.el)drawAdmin()}if(A.pin)setTimeout(skinTick,800)}).catch(function(){})}
 function setupToken(){var m=(location.hash||"").match(/^#admin-([a-f0-9]{8,})$/);return m?m[1]:""}
 function openAdmin(){
  if(!A.el){A.el=document.createElement("div");A.el.className="adm2";A.el.setAttribute("role","dialog");A.el.setAttribute("aria-modal","true");A.el.setAttribute("aria-label","إدارة المتجر");document.body.appendChild(A.el);
@@ -971,7 +1045,7 @@ function autoName(cv){var p=A.edit;if(!p)return;snapshotForm();if(p.name&&p.name
  api({action:"suggestName",pin:A.pin,image:c.toDataURL("image/jpeg",.8),cat:catName}).then(function(j){A.naming=false;if(A.edit===p&&A.view==="form")snapshotForm();if(A.edit===p&&j&&j.ok&&j.name&&(!p.name.trim()||p.name===A.lastAuto)){p.name=j.name;A.lastAuto=j.name}if(A.view==="form")drawAdmin()}).catch(function(){A.naming=false;if(A.view==="form")drawAdmin()})}
 function bulkName(){var B=A.bulk;if(!B||B.naming||A.ai===false)return;var it=B.items.find(function(x){return x.st==="wait"&&!x.name&&!x.tried});if(!it)return;B.naming=true;it.naming=true;it.tried=true;if(A.view==="bulk")drawAdmin();
  api({action:"suggestName",pin:A.pin,image:it.sm,cat:B.cat}).then(function(j){if(j&&j.ok&&j.name&&it.st==="wait")it.name=j.name}).catch(function(){}).then(function(){it.naming=false;B.naming=false;if(A.view==="bulk"&&A.bulk===B)drawAdmin();if(A.bulk===B)bulkName()})}
-function aiStatus(){api({action:"aiStatus",pin:A.pin}).then(function(j){if(j&&j.ok){A.ai=!!j.ai;if(A.view==="list")drawAdmin()}}).catch(function(){})}
+function aiStatus(){api({action:"aiStatus",pin:A.pin}).then(function(j){if(j&&j.ok){A.ai=!!j.ai;if(A.ai)skinTick();if(A.view==="list")drawAdmin()}}).catch(function(){})}
 function snapshotForm(){if(A.view!=="form"||!A.edit)return;var p=A.edit;p.name=val("a2-name");var c=val("a2-pcat");p.cat=c==="__new"?"":(data.categories.find(function(x){return x.name===c})||{}).id||"";p.price=val("a2-price");p.oldPrice=val("a2-old");var r=A.el.querySelector('input[name="a2-st"]:checked');p.status=r?r.value:"ok";p.stone=val("a2-stone");p.metal=val("a2-metal");p.desc=val("a2-desc");var n=document.getElementById("a2-new");p.isNew=n?n.checked:false;var hd=document.getElementById("a2-hide");p.hidden=hd?hd.checked:false}
 function admSubmit(f){var kind=f.getAttribute("data-f");A.err="";
  if(kind==="login"||kind==="setup"||kind==="pin"){var pin=digits(val("a2-pin").trim());if(!/^\d{4,8}$/.test(pin)){A.err=errText("pin_format");drawAdmin();return}
