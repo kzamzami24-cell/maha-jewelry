@@ -878,6 +878,15 @@ var SKIN=[
  {id:"سمراء",c1:"#A9714A",c2:"#6E4429",tip:"الذهبي يتوهّج على بشرتك، والأحجار الملوّنة الجريئة مثل الزمردي والياقوتي تعطيك إطلالة ملكية."}];
 var SK={skin:"",cat:"all",more:false};
 function skinOf(p){var m=data.skin&&data.skin[p.code];return m&&m.t?m.t:null}
+function skinScore(p,sk){var m=(data.skin||{})[p.code]||{},t=m.t||[],mt=m.m||"",st=(m.s||[]).filter(function(x){return x!=="clear"}),main=st[0]||"";
+ var ideal={};
+ if(/فضي/.test(mt))ideal["بيضاء"]=3,ideal["حنطية"]=1;else if(/ذهبي/.test(mt))ideal["سمراء"]=3,ideal["قمحية"]=2;else if(/وردي/.test(mt))ideal["حنطية"]=3,ideal["بيضاء"]=2;
+ if(/pink|pastel/.test(main))ideal["بيضاء"]=(ideal["بيضاء"]||0)+3;
+ if(/pearl/.test(main))ideal["حنطية"]=(ideal["حنطية"]||0)+3;
+ if(/red|green|blue|purple|multi/.test(main))ideal["سمراء"]=(ideal["سمراء"]||0)+2,ideal["قمحية"]=(ideal["قمحية"]||0)+2;
+ if(/champagne|orange|yellow|brown/.test(main))ideal["قمحية"]=(ideal["قمحية"]||0)+3;
+ if(/black/.test(main))ideal["سمراء"]=(ideal["سمراء"]||0)+2;
+ return (ideal[sk]||0)*2+(5-t.length)}
 function skinWhy(p,s){var m=(data.skin||{})[p.code]||{},mt=m.m||"",st=(m.s||[]).join(" ");
  var w=[];if(/ذهبي/.test(mt))w.push("ذهبي");else if(/فضي/.test(mt))w.push("فضي");else if(/وردي/.test(mt))w.push("وردي");else if(/مختلط/.test(mt))w.push("بلونين");
  if(/pearl/.test(st))w.push("باللؤلؤ");else if(/red|green|blue|purple|multi/.test(st))w.push("بأحجار ملوّنة");else if(/pink|pastel/.test(st))w.push("بأحجار وردية");else if(/clear/.test(st))w.push("بلمعة الألماس");
@@ -894,7 +903,7 @@ function skinHtml(){
  if(SK.cat!=="all"&&!cc[SK.cat])SK.cat="all";
  h+='<div class="skin-tip"><i style="background:radial-gradient(circle at 35% 30%,'+s.c1+','+s.c2+')"></i><p><b>نصيحة مها للبشرة ال'+s.id+'</b>'+s.tip+'</p></div>';
  h+='<div class="skin-cats" role="tablist" aria-label="نوع القطعة"><button class="cat" data-skcat="all" aria-pressed="'+(SK.cat==="all")+'">الكل <i class="num">'+mine.length+'</i></button>'+data.categories.filter(function(k){return cc[k.id]}).map(function(k){return '<button class="cat" data-skcat="'+esc(k.id)+'" aria-pressed="'+(SK.cat===k.id)+'">'+esc(k.name)+' <i class="num">'+cc[k.id]+'</i></button>'}).join("")+'</div>';
- var list=mine.filter(function(p){return SK.cat==="all"||p.cat===SK.cat});
+ var list=mine.filter(function(p){return SK.cat==="all"||p.cat===SK.cat}).map(function(p,i){return [skinScore(p,SK.skin),i,p]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).map(function(x){return x[2]});
  var N=SK.more?list.length:8;
  h+='<div class="grid skin-grid">'+list.slice(0,N).map(function(p){var w=skinWhy(p,SK.skin);return cardHTML(p).replace('<div class="meta">','<div class="meta">'+(w?'<span class="skin-why">✓ '+esc(w)+'</span>':''))}).join("")+'</div>';
  if(list.length>N)h+='<div class="skin-more"><button class="btn" data-skmore="1">عرض كل القطع المناسبة ('+list.length+')</button></div>';
