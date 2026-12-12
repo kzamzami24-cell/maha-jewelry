@@ -14,7 +14,7 @@
 <meta property="og:image" content="icon-512.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>مجوهرات مها</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap">
 <style id="app-css">
 html.adm-open,html.adm-open body{overflow:hidden}
 .adm2{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);overflow:auto;direction:rtl;text-align:right;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font-family:var(--f-body)}
@@ -228,6 +228,15 @@ html.adm-open,html.adm-open body{overflow:hidden}
  .wa-float,.fab{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.mh-track,.mh-glow,.mh-title{animation:none!important}}
+.en-name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.02em}
+.en-name i{font-style:italic;font-weight:500;color:var(--rose-soft);margin:0 .08em}
+.brand .bname{min-width:0}
+.brand b.en-name{display:block;font-size:24px;line-height:1.05;white-space:nowrap}
+.brand small{font-size:11.5px;margin-top:2px}
+@media (max-width:760px){.brand small{display:block;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand b.en-name{font-size:21px}}
+.mhome .mh-title.en-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:600;letter-spacing:.03em;line-height:1.1}
+.mhome .mh-title.en-name i{-webkit-text-fill-color:currentColor;color:#fff3ee;font-weight:500}
+.mhome .mh-ar{margin:4px 0 0;font-family:var(--f-display);font-size:21px;font-weight:600;color:#fff}
 
 /* Layout: plum boutique band with arch-framed pieces, then a jewelry-box catalog of dark tiles on blush pearl. */
 :root{
@@ -491,7 +500,7 @@ function applyBrand(){
  var s=data.settings,st=root.style;
  if(s.colorPlum){st.setProperty("--plum",s.colorPlum);st.setProperty("--plum-deep","color-mix(in srgb,"+s.colorPlum+" 70%,#000)")}else{st.removeProperty("--plum");st.removeProperty("--plum-deep")}
  if(s.colorRose){st.setProperty("--rose-soft",s.colorRose)}else{st.removeProperty("--rose-soft")}
- document.title=s.name||"مجوهرات مها";
+ document.title="Jewelry by Maha | "+(s.name||"مجوهرات مها");
 }
 
 /* ---------- storefront ---------- */
@@ -546,7 +555,7 @@ function renderStore(){
  var pics=heroPics();
  var ig=safeLink(s.instagram),tt=safeLink(s.tiktok),fb=safeLink(s.facebook),lt=safeLink(s.linktree),map=safeLink(s.mapUrl);
  var h='';
- h+='<header class="top"><div class="wrap"><a class="brand" href="#top">'+(safeImg(s.logo)?'<img alt="" src="'+esc(safeImg(s.logo))+'">':"")+'<div><b>'+esc(s.name||"")+'</b><small>'+esc(s.tagline||"")+'</small></div></a>'+
+ h+='<header class="top"><div class="wrap"><a class="brand" href="#top">'+(safeImg(s.logo)?'<img alt="" src="'+esc(safeImg(s.logo))+'">':"")+'<div class="bname"><b class="en-name" lang="en" dir="ltr">Jewelry <i>by</i> Maha</b><small>'+esc(s.name||"")+' · '+esc(s.tagline||"")+'</small></div></a>'+
    '<nav class="nav" aria-label="الأقسام"><a href="#pieces">القطع</a><a href="#looks">المشاهير</a><a href="#brides">العرائس</a><a href="#visit">البوتيك</a></nav>'+
    '<a class="wa" target="_blank" rel="noopener" href="'+esc(waLink("مرحبا، عندي استفسار عن القطع"))+'">'+IC.wa+'<span>تواصلي معنا</span></a></div></header>';
  if(s.demo)h+='<div class="demo">نسخة تجريبية: الأسعار المعروضة للتجربة فقط وستُحدَّث قريبًا.</div>';
@@ -572,7 +581,7 @@ function renderStore(){
    '<div class="grid" id="grid"></div></main>';
  h+=visitHtml(s,map,ig,tt,fb,lt);
  h+=mTabs();
- h+='<footer class="wrap foot"><span>© '+esc(s.name||"")+' · '+esc(s.tagline||"")+'</span><span>الأسعار بـ'+esc(cur())+'</span><a class="foot-admin" href="#admin">إدارة المتجر</a></footer>';
+ h+='<footer class="wrap foot"><span>© Jewelry by Maha · '+esc(s.name||"")+' · '+esc(s.tagline||"")+'</span><span>الأسعار بـ'+esc(cur())+'</span><a class="foot-admin" href="#admin">إدارة المتجر</a></footer>';
  if(S.open)h+=modalHTML();
  if(S.canEdit&&!S.admin)h+='<button class="fab" data-act="admin">'+IC.tag+' إدارة القطع والأسعار</button>';
  if(S.admin)h+=adminHTML();
@@ -812,7 +821,7 @@ function mHome(s,map){
  var on=openNow();var c=counts();
  var ar=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
  var h='<section class="mhome" id="mhome"><div class="mh-top"><div class="mh-glow"></div>'+(safeImg(s.logo)?'<img class="mh-logo" alt="" src="'+esc(safeImg(s.logo))+'">':'')+
-  '<h1 class="mh-title">'+esc(s.name||"")+'</h1><p class="mh-tag">✦ '+esc(s.tagline||"")+' ✦</p><p class="mh-lead">لمعة الألماس بسعر واضح لكل قطعة، واطلبيها برسالة وحدة.</p>'+
+  '<h1 class="mh-title en-name" lang="en" dir="ltr">Jewelry <i>by</i> Maha</h1><p class="mh-ar">'+esc(s.name||"")+'</p><p class="mh-tag">✦ '+esc(s.tagline||"")+' ✦</p><p class="mh-lead">لمعة الألماس بسعر واضح لكل قطعة، واطلبيها برسالة وحدة.</p>'+
   (feat.length?'<div class="mh-marq" aria-hidden="true"><div class="mh-track">'+feat.concat(feat).map(function(p){return '<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">'}).join("")+'</div></div>':'')+'</div>';
  h+='<div class="mh-bento">'+
   '<a class="mt mt-pieces" href="#pieces"><div class="mt-pics">'+P.slice(0,3).map(function(p){return '<img alt="" loading="lazy" src="'+esc(safeImg(p.img))+'">'}).join("")+'</div><div class="mt-txt"><small>تصفّحي</small><b>القطع والأسعار</b><span>'+ar(c.all||0)+' قطعة بأسعارها</span></div><i class="mt-go">‹</i></a>'+
