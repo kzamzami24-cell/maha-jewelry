@@ -598,7 +598,7 @@ function renderStore(){
    '<span class="eyebrow">'+esc(s.tagline||"")+'</span>'+
    '<h1>'+esc(s.heroTitle||"")+(s.heroAccent?' <em>'+esc(s.heroAccent)+'</em>':"")+'</h1>'+
    '<p>'+esc(s.heroText||"")+'</p>'+
-   '<div class="cta"><a class="btn btn-rose" href="#pieces">تصفّحي القطع</a>'+(map?'<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+esc(map)+'">'+IC.gmap+'زوري البوتيك</a>':"")+'</div></div>'+
+   '<div class="cta"><a class="btn btn-rose" href="#pieces">تصفّحي القطع</a>'+(map?'<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+esc(map)+'">'+IC.gmap+'موقع البوتيك</a>':"")+'</div></div>'+
    '<div class="arches" aria-hidden="true">'+pics.map(function(p,i){return '<div class="arch"><img alt="" src="'+esc(safeImg(p.img))+'">'+(i===1?'<span class="glint" style="top:22%;right:24%">'+IC.spark+'</span><span class="glint d2" style="top:48%;left:20%">'+IC.spark+'</span><span class="glint d3" style="bottom:20%;right:40%">'+IC.spark+'</span>':"")+'</div>'}).join("")+'</div>'+
    '</div></section>';
  h+='<section class="promise"><div class="wrap">'+
@@ -836,7 +836,7 @@ function visitHtml(s,map,ig,tt,fb,lt){
  var clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
  var truck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
  var steps=[["images/boutique-gate.webp","البوابة الخارجية","توصلين للبيت ذو البوابة الحديدية المزخرفة"],["images/boutique-path.webp","اتجهي يسار الدرج","امشي مع السهم لين لوحة «مدخل البوتيك»"],["images/boutique-door.webp","باب البوتيك","الباب الخشبي المكتوب عليه «مدخل البوتيك»، أهلًا فيك"]];
- var h='<section class="visit" id="visit"><div class="wrap"><div class="visit-h"><span class="looks-eye">✦ البوتيك ✦</span><h2>زوري البوتيك أو راسلينا</h2><p>شوفي القطع على الطبيعة، أو أرسلي رقم القطعة على واتساب ونرد عليك بالتفاصيل.</p></div>';
+ var h='<section class="visit" id="visit"><div class="wrap"><div class="visit-h"><span class="looks-eye">✦ البوتيك ✦</span><h2>موقع البوتيك أو راسلينا</h2><p>شوفي القطع على الطبيعة، أو أرسلي رقم القطعة على واتساب ونرد عليك بالتفاصيل.</p></div>';
  h+='<div class="visit-top"><article class="vcard vhours"><h3>'+clock+'أوقات الدوام</h3><div class="vperiods">'+
    '<div class="vper vday">'+sun+'<span>الفترة الصباحية</span><b><bdi>11:00</bdi> ص – <bdi>3:00</bdi> م</b></div>'+
    '<div class="vper vnight">'+moon+'<span>الفترة المسائية</span><b><bdi>5:00</bdi> م – <bdi>12:00</bdi> منتصف الليل</b></div></div></article>'+
